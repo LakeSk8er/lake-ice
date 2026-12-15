@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where's the bare ice? NE Minnesota lakes</title>
+<meta property="og:title" content="Where's the bare ice? NE MN lakes after the snow">
+<meta property="og:description" content="62 deeper lakes still dark after the Dec 12 snow: next in line to freeze bare.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="follow/lakes.js"></script>
+<style>
+:root { --ink:#14202b; --muted:#5b6875; --line:#dfe5ea; --bg:#f4f7f9; --dark:#1c4f8a; --snow:#ffffff;
+        --gray:#9aa7b3; --warn:#8a3b00; --warnbg:#fff3e6; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+       color:var(--ink); background:var(--bg); }
+main { max-width:760px; margin:0 auto; padding:0 16px 48px; }
+.safety { background:var(--warnbg); color:var(--warn); border-bottom:1px solid #f0c9a0;
+          padding:10px 16px; font-size:14px; }
+.safety div { max-width:760px; margin:0 auto; }
+h1 { font-size:28px; line-height:1.15; margin:24px 0 8px; }
+h2 { font-size:20px; margin:36px 0 4px; }
+h3 { font-size:17px; margin:0; }
+.lede { font-size:18px; margin:0 0 6px; }
+.small, .sub { font-size:13px; color:var(--muted); margin:2px 0; }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:18px 0; }
+.stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; }
+.stat b { font-size:28px; display:block; line-height:1.1; }
+.stat.dk b { color:var(--dark); }
+.dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px;
+       border:1px solid #7d8a96; vertical-align:baseline; }
+.cmp { position:relative; overflow:hidden; border-radius:10px; background:#111; user-select:none; }
+.cmp img { display:block; width:100%; height:auto; }
+.cmp img.top { position:absolute; inset:0; height:100%; object-fit:cover; clip-path:inset(0 0 0 50%); }
+.cmp input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0; }
+.cmp .bar { position:absolute; top:0; bottom:0; left:50%; width:2px; background:#fff;
+            box-shadow:0 0 4px rgba(0,0,0,.6); pointer-events:none; }
+.cmp .bar::after { content:"⇆"; position:absolute; top:50%; left:-15px; width:32px; height:32px;
+            margin-top:-16px; border-radius:50%; background:#fff; color:#14202b; font-size:16px;
+            display:flex; align-items:center; justify-content:center; box-shadow:0 1px 4px rgba(0,0,0,.4); }
+.tag { position:absolute; top:8px; background:rgba(0,0,0,.6); color:#fff; font-size:12px;
+       padding:2px 8px; border-radius:20px; pointer-events:none; }
+.tag.l { left:8px; } .tag.r { right:8px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; margin-top:12px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.card .cmp { border-radius:0; }
+.card .meta { padding:10px 12px 12px; }
+.card.queue { border-top:4px solid var(--dark); }
+.card.partial { border-top:4px solid #6c8fb5; }
+.card.gone { border-top:4px solid #c8d1d9; }
+.card .meta p { margin:4px 0 0; }
+#map { height:440px; border-radius:12px; border:1px solid var(--line); margin-top:10px; background:#1b2430; }
+#map .darktiles { filter: invert(1) hue-rotate(180deg) brightness(0.75) contrast(0.9); }
+.toggle { display:flex; gap:6px; margin-top:12px; }
+.toggle button { flex:1; padding:9px; border-radius:8px; border:1px solid var(--line); background:#fff;
+                 font:inherit; font-size:15px; cursor:pointer; }
+.toggle button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+.legend { font-size:13px; color:var(--muted); margin-top:6px; }
+details { margin-top:10px; } summary { cursor:pointer; font-weight:600; }
+footer { margin-top:40px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; }
+</style></head><body>
+<div class="safety"><div><b>⚠ Satellites can't measure ice thickness.</b> "Dark" can be open water <i>or</i> new
+black ice — from space they look the same. MN DNR recommends at least 4" of new clear ice for skating
+(double that for white ice). Nothing here means a lake is safe: always check thickness yourself as you go.</div></div>
+<main>
+<h1>After the snow: which lakes are next to freeze bare?</h1>
+<p class="lede">Snow sticks to lakes that are already frozen, and melts into lakes that are still open. So after the
+Dec 12 snow, the lakes that <b>stayed dark</b> are the ones that should freeze <b>without snow on top</b> —
+the next places to look for bare ice.</p>
+<p class="small">Based on the clear satellite pass of Dec 14 (173 of 360 lakes visible through the clouds).</p>
+
+<div class="stats">
+  <div class="stat"><b>73</b><span class="dot" style="background:var(--snow)"></span>went white —
+     snow stuck, so they were already frozen (typically 30 ft deep)</div>
+  <div class="stat dk"><b>62</b><span class="dot" style="background:var(--dark)"></span>stayed dark —
+     still open, next in line (typically 89 ft deep)</div>
+</div>
+
+<h2>Slide to see the change</h2>
+<p class="small">Left: best clear views before the snow (Nov 10–Dec 11).
+Right: Dec 14. The whole NE Minnesota study area, Duluth (bottom) to the Canadian border.</p>
+<div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/overview_before_2026-11-10_2026-12-11_w3296.png" alt="Before snow">
+  <img class="top" src="follow/overview_after_2026-12-14_w3296.png" alt="Dec 14">
+  <span class="tag l">Before snow</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+
+<h2>Lake by lake</h2>
+<div class="toggle"><button id="bBefore">Before snow</button><button id="bAfter" class="on">Dec 14</button></div>
+<div id="map"></div>
+<p class="legend"><span class="dot" style="background:var(--dark)"></span>dark (open water or new black ice)
+ &nbsp;<span class="dot" style="background:var(--snow)"></span>white (snow or white ice)
+ &nbsp;<span class="dot" style="background:var(--gray)"></span>gray (unclear) &nbsp;
+ <span class="dot" style="background:transparent;border-style:dashed"></span>clouds / not seen. Tap a lake.</p>
+
+<h2>Next in line to freeze bare</h2>
+<p class="small">Still dark after the snow, and cold enough lately that they're expected to freeze soon (estimate from
+temperatures and lake depth). Slide each photo to compare.</p>
+<div class="cards"><article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69084800_2026-12-11.png" alt="Dec 11">
+  <img class="top" src="follow/69084800_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Dec 11</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Prairie Lake</h3>
+    <p class="sub">St. Louis Co. · 794 acres · 47 ft deep</p>
+    <p><b>85%</b> still dark on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 1.6" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69066000_2026-11-26.png" alt="Nov 26">
+  <img class="top" src="follow/69066000_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Ely Lake</h3>
+    <p class="sub">St. Louis Co. · 723 acres · 70 ft deep</p>
+    <p><b>65%</b> still dark on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 1.6" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69069000_2026-11-14.png" alt="Nov 14">
+  <img class="top" src="follow/69069000_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 14</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Winchester Lake</h3>
+    <p class="sub">St. Louis Co. · 319 acres · 50 ft deep</p>
+    <p><b>84%</b> still dark on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 0.8" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69060800_2026-11-26.png" alt="Nov 26">
+  <img class="top" src="follow/69060800_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Little Vermilion Lake</h3>
+    <p class="sub">St. Louis Co. · 559 acres · 52 ft deep</p>
+    <p><b>67%</b> still dark on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 0.4" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/38052600_2026-11-26.png" alt="Nov 26">
+  <img class="top" src="follow/38052600_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Parent Lake</h3>
+    <p class="sub">Lake Co. · 451 acres · 50 ft deep</p>
+    <p><b>94%</b> still dark on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/09005700_2026-12-11.png" alt="Dec 11">
+  <img class="top" src="follow/09005700_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Dec 11</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Eagle Lake</h3>
+    <p class="sub">Carlton Co. · 389 acres · 35 ft deep</p>
+    <p><b>62%</b> still dark on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 1.6" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/38033000_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/38033000_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Alice Lake</h3>
+    <p class="sub">Lake Co. · 1,469 acres · 53 ft deep</p>
+    <p><b>63%</b> still dark on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69074400_2026-11-14.png" alt="Nov 14">
+  <img class="top" src="follow/69074400_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 14</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Elbow Lake</h3>
+    <p class="sub">St. Louis Co. · 1,695 acres · 60 ft deep</p>
+    <p><b>70%</b> still dark on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 0.8" (NOAA, Dec 14)</p>
+  </div>
+</article></div>
+
+<h2>Partly white, partly dark</h2>
+<p class="small">Some bays froze before the snow; other parts were still open. The dark parts may freeze bare.</p>
+<div class="cards"><article class="card partial">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/38064500_2026-11-26.png" alt="Nov 26">
+  <img class="top" src="follow/38064500_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Basswood Lake</h3>
+    <p class="sub">Lake Co. · 14,070 acres · 111 ft deep</p>
+    <p><b>71%</b> dark · <b>15%</b> white</p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card partial">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69037802_2026-11-14.png" alt="Nov 14">
+  <img class="top" src="follow/69037802_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 14</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>West Vermilion Lake</h3>
+    <p class="sub">St. Louis Co. · 11,368 acres · 76 ft deep</p>
+    <p><b>64%</b> dark · <b>17%</b> white</p>
+    <p class="small">Snow on the ground nearby: 0.8" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card partial">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69006900_2026-11-26.png" alt="Nov 26">
+  <img class="top" src="follow/69006900_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Shagawa Lake</h3>
+    <p class="sub">St. Louis Co. · 2,344 acres · 48 ft deep</p>
+    <p><b>29%</b> dark · <b>36%</b> white</p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card partial">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69069100_2026-11-14.png" alt="Nov 14">
+  <img class="top" src="follow/69069100_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 14</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Johnson Lake</h3>
+    <p class="sub">St. Louis Co. · 1,736 acres · 88 ft deep</p>
+    <p><b>70%</b> dark · <b>15%</b> white</p>
+    <p class="small">Snow on the ground nearby: 0.0" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card partial">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/16080900_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/16080900_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Little Saganaga Lake</h3>
+    <p class="sub">Cook Co. · 1,627 acres · 150 ft deep</p>
+    <p><b>68%</b> dark · <b>27%</b> white</p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+  </div>
+</article></div>
+
+<details><summary>Recently snowed over (73 lakes) — e.g. the Pequaywan lakes</summary>
+<div class="cards"><article class="card gone">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69012800_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/69012800_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Briar Lake</h3>
+    <p class="sub">St. Louis Co. · 79 acres · 21 ft deep</p>
+    <p><b>100%</b> white on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card gone">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69012900_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/69012900_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Spring Lake</h3>
+    <p class="sub">St. Louis Co. · 98 acres · 25 ft deep</p>
+    <p><b>100%</b> white on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card gone">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69000800_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/69000800_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>King Lake</h3>
+    <p class="sub">St. Louis Co. · 317 acres · 8 ft deep</p>
+    <p><b>86%</b> white on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+  </div>
+</article>
+<article class="card gone">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/38040600_2026-12-09.png" alt="Dec 9">
+  <img class="top" src="follow/38040600_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Dec 9</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Lax Lake</h3>
+    <p class="sub">Lake Co. · 295 acres · 35 ft deep</p>
+    <p><b>90%</b> white on Dec 14</p>
+    <p class="small">Snow on the ground nearby: 0.4" (NOAA, Dec 14)</p>
+  </div>
+</article></div></details>
+
+<footer>
+Satellite: Sentinel-2 (European Space Agency, via Copernicus Data Space Ecosystem), photos dated on each image. Contains modified Copernicus Sentinel data 2026.
+Snow depth: NOAA NOHRSC snow analysis, 2026-12-14. Freeze estimate: temperatures from NOAA weather stations / Open-Meteo,
+lake depths from MN DNR LakeFinder. Lake outlines: MN DNR. Map © OpenStreetMap contributors.<br>
+Updated Dec 14, 2026 8:17 PM. A hobby project for local skaters — not an official ice report.
+</footer>
+</main>
+<script>
+document.querySelectorAll('.cmp input').forEach(function(r) {
+  var box = r.parentNode, top = box.querySelector('img.top'), bar = box.querySelector('.bar');
+  r.addEventListener('input', function() {
+    top.style.clipPath = 'inset(0 0 0 ' + r.value + '%)'; bar.style.left = r.value + '%';
+  });
+});
+var COL = {dark:'#2f6fc0', snow:'#ffffff', gray:'#9aa7b3', none:'transparent'};
+var map = L.map('map', {scrollWheelZoom:false}).setView([47.6, -91.6], 7);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:14, className:'darktiles',
+  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+var when = 'a';
+function style(f) {
+  var c = f.properties[when];
+  return {color: c === 'none' ? '#7d8a96' : '#0b1620', weight: c === 'none' ? 1 : 0.6,
+          dashArray: c === 'none' ? '3' : null, fillColor: COL[c], fillOpacity: c === 'none' ? 0 : 0.95};
+}
+var layer = L.geoJSON(lakes, {style: style, onEachFeature: function(f, l) {
+  var p = f.properties, word = {dark:'dark', snow:'white', gray:'gray', none:'not seen (clouds)'};
+  l.bindPopup('<b>' + p.n + '</b>' + (p.dep ? ' · ' + p.dep + ' ft deep' : '') +
+    '<br>Before snow: ' + word[p.b] + (p.bd ? ' (' + p.bd + ')' : '') +
+    '<br>After: ' + word[p.a] + (p.ad ? ' (' + p.ad + ', ' + p.dk + '% dark, ' + p.sn + '% white)' : ''));
+}}).addTo(map);
+map.fitBounds(layer.getBounds());
+function setWhen(w) {
+  when = w; layer.setStyle(style);
+  document.getElementById('bBefore').classList.toggle('on', w === 'b');
+  document.getElementById('bAfter').classList.toggle('on', w === 'a');
+}
+document.getElementById('bBefore').onclick = function() { setWhen('b'); };
+document.getElementById('bAfter').onclick = function() { setWhen('a'); };
+</script>
+</body></html>
