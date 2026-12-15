@@ -62,6 +62,40 @@ h3 { font-size:17px; margin:0; }
 .legend { font-size:13px; color:var(--muted); margin-top:6px; }
 details { margin-top:10px; } summary { cursor:pointer; font-weight:600; }
 footer { margin-top:40px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; }
+.how { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 14px 6px; margin:18px 0; }
+.how h2 { margin:0 0 6px; font-size:18px; }
+.formula { background:#eef3f8; border-radius:8px; padding:10px 12px; font-size:15px; margin:6px 0 10px; }
+.steps { list-style:none; padding:0; margin:0; counter-reset:s; }
+.steps li { position:relative; padding:0 0 10px 34px; font-size:14px; }
+.steps li::before { counter-increment:s; content:counter(s); position:absolute; left:0; top:0; width:24px; height:24px;
+                    border-radius:50%; background:var(--ink); color:#fff; font-size:13px; font-weight:700;
+                    display:flex; align-items:center; justify-content:center; }
+.dd { margin-top:8px; padding:6px 12px; border-radius:20px; border:1px solid var(--dark); background:#fff;
+      color:var(--dark); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+table.fq { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line);
+           border-radius:12px; overflow:hidden; margin-top:10px; font-size:14px; }
+table.fq th { text-align:left; font-size:12px; color:var(--muted); font-weight:600; padding:8px 10px;
+              border-bottom:1px solid var(--line); background:#fafbfc; }
+table.fq td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.fq tr[data-id] { cursor:pointer; } table.fq tr[data-id]:hover { background:#f6f9fc; }
+table.fq tr.more { display:none; } table.fq.all tr.more { display:table-row; }
+.meter { height:8px; background:#e5eaef; border-radius:4px; overflow:hidden; margin:4px 0 2px; min-width:70px; }
+.meter span { display:block; height:100%; background:var(--dark); }
+.chk { font-size:13px; white-space:nowrap; } .chk.ok::before { content:"✓ "; color:#2a7a3b; }
+.chk.miss { color:#8a5a00; }
+.more-btn { margin-top:8px; width:100%; padding:9px; border-radius:8px; border:1px solid var(--line);
+            background:#fff; font:inherit; font-size:14px; cursor:pointer; }
+#sheet { position:fixed; inset:0; background:rgba(10,20,30,.45); display:none; z-index:2000; }
+#sheet.open { display:block; }
+#sheet .panel { position:absolute; left:0; right:0; bottom:0; max-height:88vh; overflow:auto; background:#fff;
+                border-radius:16px 16px 0 0; padding:16px 16px 28px; max-width:760px; margin:0 auto; }
+#sheet .close { position:sticky; top:0; float:right; border:0; background:#eef1f4; border-radius:50%;
+                width:32px; height:32px; font-size:18px; cursor:pointer; }
+#sheet h3 { font-size:22px; margin:0 0 2px; }
+#sheet h4 { margin:16px 0 4px; font-size:15px; }
+#sheet p { margin:3px 0; font-size:14px; }
+#sheet .cmp { margin-top:8px; }
+#sheet .warnline { margin-top:16px; font-size:12px; color:var(--warn); background:var(--warnbg); padding:8px; border-radius:8px; }
 </style></head><body>
 <div class="safety"><div><b>⚠ Satellites can't measure ice thickness.</b> "Dark" can be open water <i>or</i> new
 black ice — from space they look the same. MN DNR recommends at least 4" of new clear ice for skating
@@ -80,6 +114,24 @@ the next places to look for bare ice.</p>
      still open, next in line (typically 89 ft deep)</div>
 </div>
 
+<section class="how">
+<h2>How this works</h2>
+<div class="formula"><b>Bare ice</b> ≈ lake still open when snow falls <b>+</b> enough cold afterwards to freeze it
+<b>+</b> no new snow since.</div>
+<ol class="steps">
+<li><b>History.</b> 56 winters of MN DNR freeze-up dates for 407 lakes show lakes freeze in much the same order
+every year. Depth matters most: deeper lakes freeze later (doubling the depth ≈ 3–5 days later). Depth, size and
+latitude explain about 3/4 of the differences between lakes.</li>
+<li><b>Prediction, from temperature only.</b> Each lake needs a certain amount of cold to freeze:
+<i>cold so far ÷ cold it needs</i>. "Cold" = degree-days below 32 °F since Oct 1, from NOAA weather stations.
+The cold a lake needs comes from its own freeze history, or from its depth (about 70 for a 20 ft lake, 170 for 80 ft).
+Tested on past winters, it's typically within 3 days.</li>
+<li><b>Snow test, kept separate.</b> After a snowfall, the Sentinel-2 satellite shows which lakes went white (already
+frozen, snow stuck) and which stayed dark (still open, so they should freeze bare). Snow is never used to predict freeze-up.</li>
+<li><b>Check.</b> On Dec 14 the temperature model and the satellite agreed on <b>90 of 103 lakes (87%)</b>. Misses: 12 lakes had frozen earlier than the model expected (mostly in the Boundary Waters), 1 later.</li>
+</ol>
+</section>
+
 <h2>Slide to see the change</h2>
 <p class="small">Left: best clear views before the snow (Nov 10–Dec 11).
 Right: Dec 14. The whole NE Minnesota study area, Duluth (bottom) to the Canadian border.</p>
@@ -97,7 +149,9 @@ Right: Dec 14. The whole NE Minnesota study area, Duluth (bottom) to the Canadia
 <p class="legend"><span class="dot" style="background:var(--dark)"></span>dark (open water or new black ice)
  &nbsp;<span class="dot" style="background:var(--snow)"></span>white (snow or white ice)
  &nbsp;<span class="dot" style="background:var(--gray)"></span>gray (unclear) &nbsp;
- <span class="dot" style="background:transparent;border-style:dashed"></span>clouds / not seen. Tap a lake.</p>
+ <span class="dot" style="background:transparent;border-style:dashed"></span>clouds / not seen.</p>
+<p class="small"><b>Tap any lake</b> on the map (or "Deep dive" on a card, or a row in the freeze queue) to see all its data:
+freeze prediction, history, satellite, snow and reports.</p>
 
 <h2>Next in line to freeze bare</h2>
 <p class="small">Still dark after the snow, and cold enough lately that they're expected to freeze soon (estimate from
@@ -115,6 +169,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 794 acres · 47 ft deep</p>
     <p><b>85%</b> still dark on Dec 14</p>
     <p class="small">Snow on the ground nearby: 1.6" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69084800">Deep dive ›</button>
   </div>
 </article>
 <article class="card queue">
@@ -130,6 +185,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 723 acres · 70 ft deep</p>
     <p><b>65%</b> still dark on Dec 14</p>
     <p class="small">Snow on the ground nearby: 1.6" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69066000">Deep dive ›</button>
   </div>
 </article>
 <article class="card queue">
@@ -145,6 +201,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 319 acres · 50 ft deep</p>
     <p><b>84%</b> still dark on Dec 14</p>
     <p class="small">Snow on the ground nearby: 0.8" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69069000">Deep dive ›</button>
   </div>
 </article>
 <article class="card queue">
@@ -160,6 +217,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 559 acres · 52 ft deep</p>
     <p><b>67%</b> still dark on Dec 14</p>
     <p class="small">Snow on the ground nearby: 0.4" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69060800">Deep dive ›</button>
   </div>
 </article>
 <article class="card queue">
@@ -175,6 +233,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">Lake Co. · 451 acres · 50 ft deep</p>
     <p><b>94%</b> still dark on Dec 14</p>
     <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="38052600">Deep dive ›</button>
   </div>
 </article>
 <article class="card queue">
@@ -190,6 +249,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">Carlton Co. · 389 acres · 35 ft deep</p>
     <p><b>62%</b> still dark on Dec 14</p>
     <p class="small">Snow on the ground nearby: 1.6" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="09005700">Deep dive ›</button>
   </div>
 </article>
 <article class="card queue">
@@ -205,6 +265,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">Lake Co. · 1,469 acres · 53 ft deep</p>
     <p><b>63%</b> still dark on Dec 14</p>
     <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="38033000">Deep dive ›</button>
   </div>
 </article>
 <article class="card queue">
@@ -220,6 +281,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 1,695 acres · 60 ft deep</p>
     <p><b>70%</b> still dark on Dec 14</p>
     <p class="small">Snow on the ground nearby: 0.8" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69074400">Deep dive ›</button>
   </div>
 </article></div>
 
@@ -238,6 +300,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">Lake Co. · 14,070 acres · 111 ft deep</p>
     <p><b>71%</b> dark · <b>15%</b> white</p>
     <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="38064500">Deep dive ›</button>
   </div>
 </article>
 <article class="card partial">
@@ -253,6 +316,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 11,368 acres · 76 ft deep</p>
     <p><b>64%</b> dark · <b>17%</b> white</p>
     <p class="small">Snow on the ground nearby: 0.8" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69037802">Deep dive ›</button>
   </div>
 </article>
 <article class="card partial">
@@ -268,6 +332,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 2,344 acres · 48 ft deep</p>
     <p><b>29%</b> dark · <b>36%</b> white</p>
     <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69006900">Deep dive ›</button>
   </div>
 </article>
 <article class="card partial">
@@ -283,6 +348,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 1,736 acres · 88 ft deep</p>
     <p><b>70%</b> dark · <b>15%</b> white</p>
     <p class="small">Snow on the ground nearby: 0.0" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69069100">Deep dive ›</button>
   </div>
 </article>
 <article class="card partial">
@@ -298,8 +364,801 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">Cook Co. · 1,627 acres · 150 ft deep</p>
     <p><b>68%</b> dark · <b>27%</b> white</p>
     <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="16080900">Deep dive ›</button>
   </div>
 </article></div>
+
+<h2>Freeze queue</h2>
+<p class="small">Lakes the temperature model says are close to freezing or in the queue (157 lakes), closest
+to freezing first. The last column checks the model against the Dec 14 satellite pass: "still dark" fits,
+"already white" means the lake froze earlier than the model expected. Tap a row for details.</p>
+<table class="fq" id="fq"><thead><tr><th>Lake</th><th>Cold so far vs. needed</th><th>Satellite Dec 14</th></tr></thead>
+<tbody><tr data-id="38064200">
+  <td><b>Wind Lake</b><br><span class="small">Lake Co. · 32 ft</span></td>
+  <td><div class="meter"><span style="width:99%"></span></div>
+      <span class="small">99% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38081100">
+  <td><b>Fall Lake</b><br><span class="small">Lake Co. · 32 ft</span></td>
+  <td><div class="meter"><span style="width:99%"></span></div>
+      <span class="small">99% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="69065100">
+  <td><b>St. Mary&#x27;s Lake</b><br><span class="small">St. Louis Co. · 44 ft</span></td>
+  <td><div class="meter"><span style="width:99%"></span></div>
+      <span class="small">99% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69088400">
+  <td><b>Floodwood Lake</b><br><span class="small">St. Louis Co. · 55 ft</span></td>
+  <td><div class="meter"><span style="width:98%"></span></div>
+      <span class="small">98% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="38040100">
+  <td><b>Alworth Lake</b><br><span class="small">Lake Co. · 33 ft</span></td>
+  <td><div class="meter"><span style="width:97%"></span></div>
+      <span class="small">97% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="38053200">
+  <td><b>Birch Lake</b><br><span class="small">Lake Co. · 34 ft</span></td>
+  <td><div class="meter"><span style="width:95%"></span></div>
+      <span class="small">95% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="69001100">
+  <td><b>Pequaywan Lake</b><br><span class="small">St. Louis Co. · 33 ft</span></td>
+  <td><div class="meter"><span style="width:95%"></span></div>
+      <span class="small">95% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="69006900">
+  <td><b>Shagawa Lake</b><br><span class="small">St. Louis Co. · 48 ft</span></td>
+  <td><div class="meter"><span style="width:95%"></span></div>
+      <span class="small">95% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="69093300">
+  <td><b>Side Lake</b><br><span class="small">St. Louis Co. · 32 ft</span></td>
+  <td><div class="meter"><span style="width:95%"></span></div>
+      <span class="small">95% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="38059600">
+  <td><b>Quadga Lake</b><br><span class="small">Lake Co. · 35 ft</span></td>
+  <td><div class="meter"><span style="width:94%"></span></div>
+      <span class="small">94% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38060800">
+  <td><b>Two Lake</b><br><span class="small">Lake Co. · 35 ft</span></td>
+  <td><div class="meter"><span style="width:94%"></span></div>
+      <span class="small">94% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="69045500">
+  <td><b>Little Trout Lake</b><br><span class="small">St. Louis Co. · 37 ft</span></td>
+  <td><div class="meter"><span style="width:93%"></span></div>
+      <span class="small">93% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="38063700">
+  <td><b>Bald Eagle Lake</b><br><span class="small">Lake Co. · 36 ft</span></td>
+  <td><div class="meter"><span style="width:92%"></span></div>
+      <span class="small">92% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69084100">
+  <td><b>Pelican Lake</b><br><span class="small">St. Louis Co. · 38 ft</span></td>
+  <td><div class="meter"><span style="width:92%"></span></div>
+      <span class="small">92% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="69088900">
+  <td><b>Island Lake</b><br><span class="small">St. Louis Co. · 65 ft</span></td>
+  <td><div class="meter"><span style="width:91%"></span></div>
+      <span class="small">91% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16073200" class="more">
+  <td><b>Mora Lake</b><br><span class="small">Cook Co. · 40 ft</span></td>
+  <td><div class="meter"><span style="width:90%"></span></div>
+      <span class="small">90% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38009000" class="more">
+  <td><b>Malberg Lake</b><br><span class="small">Lake Co. · 37 ft</span></td>
+  <td><div class="meter"><span style="width:90%"></span></div>
+      <span class="small">90% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38060000" class="more">
+  <td><b>Three Lake</b><br><span class="small">Lake Co. · 37 ft</span></td>
+  <td><div class="meter"><span style="width:90%"></span></div>
+      <span class="small">90% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="16022700" class="more">
+  <td><b>Hungry Jack Lake</b><br><span class="small">Cook Co. · 71 ft</span></td>
+  <td><div class="meter"><span style="width:89%"></span></div>
+      <span class="small">89% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16030700" class="more">
+  <td><b>Meeds Lake</b><br><span class="small">Cook Co. · 41 ft</span></td>
+  <td><div class="meter"><span style="width:89%"></span></div>
+      <span class="small">89% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38022000" class="more">
+  <td><b>Perent Lake</b><br><span class="small">Lake Co. · 38 ft</span></td>
+  <td><div class="meter"><span style="width:89%"></span></div>
+      <span class="small">89% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38006800" class="more">
+  <td><b>Windy Lake</b><br><span class="small">Lake Co. · 39 ft</span></td>
+  <td><div class="meter"><span style="width:87%"></span></div>
+      <span class="small">87% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38078200" class="more">
+  <td><b>Garden Lake</b><br><span class="small">Lake Co. · 55 ft</span></td>
+  <td><div class="meter"><span style="width:87%"></span></div>
+      <span class="small">87% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69032500" class="more">
+  <td><b>Cummings Lake</b><br><span class="small">St. Louis Co. · 41 ft</span></td>
+  <td><div class="meter"><span style="width:87%"></span></div>
+      <span class="small">87% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38058000" class="more">
+  <td><b>Horseshoe Lake</b><br><span class="small">Lake Co. · 40 ft</span></td>
+  <td><div class="meter"><span style="width:86%"></span></div>
+      <span class="small">86% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69007000" class="more">
+  <td><b>Low Lake</b><br><span class="small">St. Louis Co. · 40 ft</span></td>
+  <td><div class="meter"><span style="width:86%"></span></div>
+      <span class="small">86% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69020500" class="more">
+  <td><b>Stuart Lake</b><br><span class="small">St. Louis Co. · 40 ft</span></td>
+  <td><div class="meter"><span style="width:86%"></span></div>
+      <span class="small">86% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="69084800" class="more">
+  <td><b>Prairie Lake</b><br><span class="small">St. Louis Co. · 47 ft</span></td>
+  <td><div class="meter"><span style="width:86%"></span></div>
+      <span class="small">86% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="09006700" class="more">
+  <td><b>Tamarack Lake</b><br><span class="small">Carlton Co. · 48 ft</span></td>
+  <td><div class="meter"><span style="width:85%"></span></div>
+      <span class="small">85% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="69046900" class="more">
+  <td><b>Heritage Lake</b><br><span class="small">St. Louis Co. · 43 ft</span></td>
+  <td><div class="meter"><span style="width:85%"></span></div>
+      <span class="small">85% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="16049600" class="more">
+  <td><b>Sawbill Lake</b><br><span class="small">Cook Co. · 45 ft</span></td>
+  <td><div class="meter"><span style="width:84%"></span></div>
+      <span class="small">84% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69023000" class="more">
+  <td><b>Schultz Lake</b><br><span class="small">St. Louis Co. · 48 ft</span></td>
+  <td><div class="meter"><span style="width:83%"></span></div>
+      <span class="small">83% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="69079600" class="more">
+  <td><b>Leander Lake</b><br><span class="small">St. Louis Co. · 45 ft</span></td>
+  <td><div class="meter"><span style="width:83%"></span></div>
+      <span class="small">83% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69093901" class="more">
+  <td><b>Sturgeon Lake</b><br><span class="small">St. Louis Co. · 79.8 ft</span></td>
+  <td><div class="meter"><span style="width:83%"></span></div>
+      <span class="small">83% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38071500" class="more">
+  <td><b>Triangle Lake</b><br><span class="small">Lake Co. · 43 ft</span></td>
+  <td><div class="meter"><span style="width:82%"></span></div>
+      <span class="small">82% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38061900" class="more">
+  <td><b>Newfound Lake</b><br><span class="small">Lake Co. · 45 ft</span></td>
+  <td><div class="meter"><span style="width:80%"></span></div>
+      <span class="small">80% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38081000" class="more">
+  <td><b>Cedar Lake</b><br><span class="small">Lake Co. · 45 ft</span></td>
+  <td><div class="meter"><span style="width:80%"></span></div>
+      <span class="small">80% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="69006600" class="more">
+  <td><b>Little Long Lake</b><br><span class="small">St. Louis Co. · 45 ft</span></td>
+  <td><div class="meter"><span style="width:80%"></span></div>
+      <span class="small">80% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38063800" class="more">
+  <td><b>Clearwater Lake</b><br><span class="small">Lake Co. · 46 ft</span></td>
+  <td><div class="meter"><span style="width:79%"></span></div>
+      <span class="small">79% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="69042600" class="more">
+  <td><b>Loon Lake</b><br><span class="small">St. Louis Co. · 85 ft</span></td>
+  <td><div class="meter"><span style="width:79%"></span></div>
+      <span class="small">79% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69052100" class="more">
+  <td><b>Leora Lake</b><br><span class="small">St. Louis Co. · 35 ft</span></td>
+  <td><div class="meter"><span style="width:79%"></span></div>
+      <span class="small">79% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="38078400" class="more">
+  <td><b>Newton Lake</b><br><span class="small">Lake Co. · 47 ft</span></td>
+  <td><div class="meter"><span style="width:78%"></span></div>
+      <span class="small">78% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="69000400" class="more">
+  <td><b>White Iron Lake</b><br><span class="small">St. Louis Co. · 47 ft</span></td>
+  <td><div class="meter"><span style="width:78%"></span></div>
+      <span class="small">78% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69066000" class="more">
+  <td><b>Ely Lake</b><br><span class="small">St. Louis Co. · 70 ft</span></td>
+  <td><div class="meter"><span style="width:78%"></span></div>
+      <span class="small">78% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69069000" class="more">
+  <td><b>Winchester Lake</b><br><span class="small">St. Louis Co. · 50 ft</span></td>
+  <td><div class="meter"><span style="width:78%"></span></div>
+      <span class="small">78% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69074800" class="more">
+  <td><b>Kjostad Lake</b><br><span class="small">St. Louis Co. · 50 ft</span></td>
+  <td><div class="meter"><span style="width:78%"></span></div>
+      <span class="small">78% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="16036500" class="more">
+  <td><b>Clara Lake</b><br><span class="small">Cook Co. · 15 ft</span></td>
+  <td><div class="meter"><span style="width:77%"></span></div>
+      <span class="small">77% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16038400" class="more">
+  <td><b>Tait Lake</b><br><span class="small">Cook Co. · 15 ft</span></td>
+  <td><div class="meter"><span style="width:77%"></span></div>
+      <span class="small">77% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69018100" class="more">
+  <td><b>Slim Lake</b><br><span class="small">St. Louis Co. · 49 ft</span></td>
+  <td><div class="meter"><span style="width:77%"></span></div>
+      <span class="small">77% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69049100" class="more">
+  <td><b>Fish Lake Flowage</b><br><span class="small">St. Louis Co. · 36 ft</span></td>
+  <td><div class="meter"><span style="width:77%"></span></div>
+      <span class="small">77% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="69049101" class="more">
+  <td><b>Fish Lk Flowage (Main Bay)</b><br><span class="small">St. Louis Co. · 36 ft</span></td>
+  <td><div class="meter"><span style="width:77%"></span></div>
+      <span class="small">77% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="69049102" class="more">
+  <td><b>Fish Lk Flowage (East Bay)</b><br><span class="small">St. Louis Co. · 36 ft</span></td>
+  <td><div class="meter"><span style="width:77%"></span></div>
+      <span class="small">77% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="69060800" class="more">
+  <td><b>Little Vermilion Lake</b><br><span class="small">St. Louis Co. · 52 ft</span></td>
+  <td><div class="meter"><span style="width:77%"></span></div>
+      <span class="small">77% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16029900" class="more">
+  <td><b>Rush Lake</b><br><span class="small">Cook Co. · 54 ft</span></td>
+  <td><div class="meter"><span style="width:76%"></span></div>
+      <span class="small">76% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38014000" class="more">
+  <td><b>Boulder Lake</b><br><span class="small">Lake Co. · 54 ft</span></td>
+  <td><div class="meter"><span style="width:76%"></span></div>
+      <span class="small">76% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38052600" class="more">
+  <td><b>Parent Lake</b><br><span class="small">Lake Co. · 50 ft</span></td>
+  <td><div class="meter"><span style="width:76%"></span></div>
+      <span class="small">76% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38070100" class="more">
+  <td><b>Gabbro Lake</b><br><span class="small">Lake Co. · 50 ft</span></td>
+  <td><div class="meter"><span style="width:76%"></span></div>
+      <span class="small">76% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16014300" class="more">
+  <td><b>Devil Track Lake</b><br><span class="small">Cook Co. · 50 ft</span></td>
+  <td><div class="meter"><span style="width:75%"></span></div>
+      <span class="small">75% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16061000" class="more">
+  <td><b>Marabaeuf Lake</b><br><span class="small">Cook Co. · 55 ft</span></td>
+  <td><div class="meter"><span style="width:75%"></span></div>
+      <span class="small">75% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="09005700" class="more">
+  <td><b>Eagle Lake</b><br><span class="small">Carlton Co. · 35 ft</span></td>
+  <td><div class="meter"><span style="width:74%"></span></div>
+      <span class="small">74% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38033000" class="more">
+  <td><b>Alice Lake</b><br><span class="small">Lake Co. · 53 ft</span></td>
+  <td><div class="meter"><span style="width:73%"></span></div>
+      <span class="small">73% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38048800" class="more">
+  <td><b>Disappointment Lake</b><br><span class="small">Lake Co. · 54 ft</span></td>
+  <td><div class="meter"><span style="width:73%"></span></div>
+      <span class="small">73% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="38049100" class="more">
+  <td><b>Vera Lake</b><br><span class="small">Lake Co. · 55 ft</span></td>
+  <td><div class="meter"><span style="width:72%"></span></div>
+      <span class="small">72% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="38060500" class="more">
+  <td><b>One Lake</b><br><span class="small">Lake Co. · 57 ft</span></td>
+  <td><div class="meter"><span style="width:71%"></span></div>
+      <span class="small">71% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="38077900" class="more">
+  <td><b>Farm Lake</b><br><span class="small">Lake Co. · 56 ft</span></td>
+  <td><div class="meter"><span style="width:71%"></span></div>
+      <span class="small">71% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69009300" class="more">
+  <td><b>Gun Lake</b><br><span class="small">St. Louis Co. · 57 ft</span></td>
+  <td><div class="meter"><span style="width:71%"></span></div>
+      <span class="small">71% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69074400" class="more">
+  <td><b>Elbow Lake</b><br><span class="small">St. Louis Co. · 60 ft</span></td>
+  <td><div class="meter"><span style="width:71%"></span></div>
+      <span class="small">71% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16043500" class="more">
+  <td><b>Davis Lake</b><br><span class="small">Cook Co. · 64 ft</span></td>
+  <td><div class="meter"><span style="width:70%"></span></div>
+      <span class="small">70% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16067300" class="more">
+  <td><b>Mesaba Lake</b><br><span class="small">Cook Co. · 65 ft</span></td>
+  <td><div class="meter"><span style="width:70%"></span></div>
+      <span class="small">70% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16068600" class="more">
+  <td><b>Wine Lake</b><br><span class="small">Cook Co. · 65 ft</span></td>
+  <td><div class="meter"><span style="width:70%"></span></div>
+      <span class="small">70% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16075900" class="more">
+  <td><b>Alpine Lake</b><br><span class="small">Cook Co. · 65 ft</span></td>
+  <td><div class="meter"><span style="width:70%"></span></div>
+      <span class="small">70% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="16079300" class="more">
+  <td><b>Red Rock Lake</b><br><span class="small">Cook Co. · 64 ft</span></td>
+  <td><div class="meter"><span style="width:70%"></span></div>
+      <span class="small">70% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="38004800" class="more">
+  <td><b>Harriet Lake</b><br><span class="small">Lake Co. · 37 ft</span></td>
+  <td><div class="meter"><span style="width:70%"></span></div>
+      <span class="small">70% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16072300" class="more">
+  <td><b>Crooked Lake</b><br><span class="small">Cook Co. · 66 ft</span></td>
+  <td><div class="meter"><span style="width:69%"></span></div>
+      <span class="small">69% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69037800" class="more">
+  <td><b>Vermilion Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
+  <td><div class="meter"><span style="width:69%"></span></div>
+      <span class="small">69% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16024700" class="more">
+  <td><b>Birch Lake</b><br><span class="small">Cook Co. · 69 ft</span></td>
+  <td><div class="meter"><span style="width:68%"></span></div>
+      <span class="small">68% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38003300" class="more">
+  <td><b>Ninemile Lake</b><br><span class="small">Lake Co. · 40 ft</span></td>
+  <td><div class="meter"><span style="width:67%"></span></div>
+      <span class="small">67% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38039300" class="more">
+  <td><b>Dumbbell Lake</b><br><span class="small">Lake Co. · 40 ft</span></td>
+  <td><div class="meter"><span style="width:67%"></span></div>
+      <span class="small">67% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38039700" class="more">
+  <td><b>Insula Lake</b><br><span class="small">Lake Co. · 63 ft</span></td>
+  <td><div class="meter"><span style="width:67%"></span></div>
+      <span class="small">67% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="69012100" class="more">
+  <td><b>Iron Lake</b><br><span class="small">St. Louis Co. · 64 ft</span></td>
+  <td><div class="meter"><span style="width:67%"></span></div>
+      <span class="small">67% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69028501" class="more">
+  <td><b>Eagles Nest #1 Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
+  <td><div class="meter"><span style="width:67%"></span></div>
+      <span class="small">67% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16011900" class="more">
+  <td><b>Crocodile Lake</b><br><span class="small">Cook Co. · 17 ft</span></td>
+  <td><div class="meter"><span style="width:66%"></span></div>
+      <span class="small">66% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16023900" class="more">
+  <td><b>Poplar Lake</b><br><span class="small">Cook Co. · 73 ft</span></td>
+  <td><div class="meter"><span style="width:66%"></span></div>
+      <span class="small">66% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16062200" class="more">
+  <td><b>Alton Lake</b><br><span class="small">Cook Co. · 72 ft</span></td>
+  <td><div class="meter"><span style="width:66%"></span></div>
+      <span class="small">66% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38064400" class="more">
+  <td><b>Moose Lake</b><br><span class="small">Lake Co. · 65 ft</span></td>
+  <td><div class="meter"><span style="width:66%"></span></div>
+      <span class="small">66% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69007100" class="more">
+  <td><b>High Lake</b><br><span class="small">St. Louis Co. · 66 ft</span></td>
+  <td><div class="meter"><span style="width:66%"></span></div>
+      <span class="small">66% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16034600" class="more">
+  <td><b>Cascade Lake</b><br><span class="small">Cook Co. · 17 ft</span></td>
+  <td><div class="meter"><span style="width:65%"></span></div>
+      <span class="small">65% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16038200" class="more">
+  <td><b>Lichen Lake</b><br><span class="small">Cook Co. · 17 ft</span></td>
+  <td><div class="meter"><span style="width:65%"></span></div>
+      <span class="small">65% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38018000" class="more">
+  <td><b>Ogishkemuncie Lake</b><br><span class="small">Lake Co. · 75 ft</span></td>
+  <td><div class="meter"><span style="width:65%"></span></div>
+      <span class="small">65% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="69034300" class="more">
+  <td><b>Hustler Lake</b><br><span class="small">St. Louis Co. · 74 ft</span></td>
+  <td><div class="meter"><span style="width:65%"></span></div>
+      <span class="small">65% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="09016700" class="more">
+  <td><b>St. Louis River - Unnamed (Fond du Lac Reservoir)</b><br><span class="small">Carlton Co. · 59 ft</span></td>
+  <td><div class="meter"><span style="width:64%"></span></div>
+      <span class="small">64% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="16022800" class="more">
+  <td><b>Bearskin Lake</b><br><span class="small">Cook Co. · 78 ft</span></td>
+  <td><div class="meter"><span style="width:64%"></span></div>
+      <span class="small">64% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16022801" class="more">
+  <td><b>Bearskin (main basin) Lake</b><br><span class="small">Cook Co. · 78 ft</span></td>
+  <td><div class="meter"><span style="width:64%"></span></div>
+      <span class="small">64% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16034800" class="more">
+  <td><b>Brule Lake</b><br><span class="small">Cook Co. · 78 ft</span></td>
+  <td><div class="meter"><span style="width:64%"></span></div>
+      <span class="small">64% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69037801" class="more">
+  <td><b>East Vermilion Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
+  <td><div class="meter"><span style="width:64%"></span></div>
+      <span class="small">64% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69037802" class="more">
+  <td><b>West Vermilion Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
+  <td><div class="meter"><span style="width:64%"></span></div>
+      <span class="small">64% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69037803" class="more">
+  <td><b>Pike Bay Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
+  <td><div class="meter"><span style="width:64%"></span></div>
+      <span class="small">64% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69047000" class="more">
+  <td><b>Loon Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
+  <td><div class="meter"><span style="width:64%"></span></div>
+      <span class="small">64% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16031900" class="more">
+  <td><b>Gaskin Lake</b><br><span class="small">Cook Co. · 82 ft</span></td>
+  <td><div class="meter"><span style="width:63%"></span></div>
+      <span class="small">63% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38071800" class="more">
+  <td><b>Greenstone Lake</b><br><span class="small">Lake Co. · 72 ft</span></td>
+  <td><div class="meter"><span style="width:63%"></span></div>
+      <span class="small">63% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69068400" class="more">
+  <td><b>Mukooda Lake</b><br><span class="small">St. Louis Co. · 78 ft</span></td>
+  <td><div class="meter"><span style="width:63%"></span></div>
+      <span class="small">63% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16033700" class="more">
+  <td><b>Mayhew Lake</b><br><span class="small">Cook Co. · 84 ft</span></td>
+  <td><div class="meter"><span style="width:62%"></span></div>
+      <span class="small">62% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16046000" class="more">
+  <td><b>Long Island Lake</b><br><span class="small">Cook Co. · 85 ft</span></td>
+  <td><div class="meter"><span style="width:62%"></span></div>
+      <span class="small">62% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38022300" class="more">
+  <td><b>Beaver Lake</b><br><span class="small">Lake Co. · 76 ft</span></td>
+  <td><div class="meter"><span style="width:62%"></span></div>
+      <span class="small">62% of the cold it needs</span></td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="69061600" class="more">
+  <td><b>Crane Lake</b><br><span class="small">St. Louis Co. · 80 ft</span></td>
+  <td><div class="meter"><span style="width:62%"></span></div>
+      <span class="small">62% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16023400" class="more">
+  <td><b>Moss Lake</b><br><span class="small">Cook Co. · 86 ft</span></td>
+  <td><div class="meter"><span style="width:61%"></span></div>
+      <span class="small">61% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16057100" class="more">
+  <td><b>Frost Lake</b><br><span class="small">Cook Co. · 88 ft</span></td>
+  <td><div class="meter"><span style="width:61%"></span></div>
+      <span class="small">61% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69038300" class="more">
+  <td><b>Lynx Lake</b><br><span class="small">St. Louis Co. · 85 ft</span></td>
+  <td><div class="meter"><span style="width:61%"></span></div>
+      <span class="small">61% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16015000" class="more">
+  <td><b>Daniels Lake</b><br><span class="small">Cook Co. · 90 ft</span></td>
+  <td><div class="meter"><span style="width:60%"></span></div>
+      <span class="small">60% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16023000" class="more">
+  <td><b>Rose Lake</b><br><span class="small">Cook Co. · 90 ft</span></td>
+  <td><div class="meter"><span style="width:60%"></span></div>
+      <span class="small">60% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16046300" class="more">
+  <td><b>Magnetic Lake</b><br><span class="small">Cook Co. · 90 ft</span></td>
+  <td><div class="meter"><span style="width:60%"></span></div>
+      <span class="small">60% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69069100" class="more">
+  <td><b>Johnson Lake</b><br><span class="small">St. Louis Co. · 88 ft</span></td>
+  <td><div class="meter"><span style="width:60%"></span></div>
+      <span class="small">60% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69129101" class="more">
+  <td><b>Duluth/Superior Harbor Lake</b><br><span class="small">St. Louis Co. · 55 ft</span></td>
+  <td><div class="meter"><span style="width:60%"></span></div>
+      <span class="small">60% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38006000" class="more">
+  <td><b>Whitefish Lake</b><br><span class="small">Lake Co. · 49 ft</span></td>
+  <td><div class="meter"><span style="width:59%"></span></div>
+      <span class="small">59% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38015300" class="more">
+  <td><b>Adams Lake</b><br><span class="small">Lake Co. · 84 ft</span></td>
+  <td><div class="meter"><span style="width:59%"></span></div>
+      <span class="small">59% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38038800" class="more">
+  <td><b>Spoon Lake</b><br><span class="small">Lake Co. · 85 ft</span></td>
+  <td><div class="meter"><span style="width:59%"></span></div>
+      <span class="small">59% of the cold it needs</span></td>
+  <td class="chk ">unclear (gray)</td></tr>
+<tr data-id="38020600" class="more">
+  <td><b>Hanson Lake</b><br><span class="small">Lake Co. · 100 ft</span></td>
+  <td><div class="meter"><span style="width:58%"></span></div>
+      <span class="small">58% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69049800" class="more">
+  <td><b>Trout Lake</b><br><span class="small">St. Louis Co. · 98 ft</span></td>
+  <td><div class="meter"><span style="width:58%"></span></div>
+      <span class="small">58% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38004700" class="more">
+  <td><b>Wilson Lake</b><br><span class="small">Lake Co. · 53 ft</span></td>
+  <td><div class="meter"><span style="width:57%"></span></div>
+      <span class="small">57% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38020700" class="more">
+  <td><b>Ester Lake</b><br><span class="small">Lake Co. · 110 ft</span></td>
+  <td><div class="meter"><span style="width:56%"></span></div>
+      <span class="small">56% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38022700" class="more">
+  <td><b>Amoeber Lake</b><br><span class="small">Lake Co. · 110 ft</span></td>
+  <td><div class="meter"><span style="width:56%"></span></div>
+      <span class="small">56% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38021100" class="more">
+  <td><b>Ottertrack Lake</b><br><span class="small">Lake Co. · 116 ft</span></td>
+  <td><div class="meter"><span style="width:55%"></span></div>
+      <span class="small">55% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69049000" class="more">
+  <td><b>Pike Lake</b><br><span class="small">St. Louis Co. · 60 ft</span></td>
+  <td><div class="meter"><span style="width:55%"></span></div>
+      <span class="small">55% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16025300" class="more">
+  <td><b>Deer Yard Lake</b><br><span class="small">Cook Co. · 20 ft</span></td>
+  <td><div class="meter"><span style="width:54%"></span></div>
+      <span class="small">54% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16075700" class="more">
+  <td><b>Peter Lake</b><br><span class="small">Cook Co. · 120 ft</span></td>
+  <td><div class="meter"><span style="width:54%"></span></div>
+      <span class="small">54% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38037200" class="more">
+  <td><b>Fraser Lake</b><br><span class="small">Lake Co. · 105 ft</span></td>
+  <td><div class="meter"><span style="width:54%"></span></div>
+      <span class="small">54% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16033100" class="more">
+  <td><b>North Lake</b><br><span class="small">Cook Co. · 125 ft</span></td>
+  <td><div class="meter"><span style="width:53%"></span></div>
+      <span class="small">53% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16076800" class="more">
+  <td><b>Jasper Lake</b><br><span class="small">Cook Co. · 125 ft</span></td>
+  <td><div class="meter"><span style="width:53%"></span></div>
+      <span class="small">53% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38035100" class="more">
+  <td><b>Thomas Lake</b><br><span class="small">Lake Co. · 110 ft</span></td>
+  <td><div class="meter"><span style="width:53%"></span></div>
+      <span class="small">53% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38064500" class="more">
+  <td><b>Basswood Lake</b><br><span class="small">Lake Co. · 111 ft</span></td>
+  <td><div class="meter"><span style="width:53%"></span></div>
+      <span class="small">53% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16023200" class="more">
+  <td><b>Duncan Lake</b><br><span class="small">Cook Co. · 130 ft</span></td>
+  <td><div class="meter"><span style="width:52%"></span></div>
+      <span class="small">52% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16062300" class="more">
+  <td><b>Tuscarora Lake</b><br><span class="small">Cook Co. · 130 ft</span></td>
+  <td><div class="meter"><span style="width:52%"></span></div>
+      <span class="small">52% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38040000" class="more">
+  <td><b>Ima Lake</b><br><span class="small">Lake Co. · 116 ft</span></td>
+  <td><div class="meter"><span style="width:52%"></span></div>
+      <span class="small">52% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38064000" class="more">
+  <td><b>Ojibway Lake</b><br><span class="small">Lake Co. · 115 ft</span></td>
+  <td><div class="meter"><span style="width:52%"></span></div>
+      <span class="small">52% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69033000" class="more">
+  <td><b>Oyster Lake</b><br><span class="small">St. Louis Co. · 130 ft</span></td>
+  <td><div class="meter"><span style="width:52%"></span></div>
+      <span class="small">52% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16024400" class="more">
+  <td><b>South Lake</b><br><span class="small">Cook Co. · 140 ft</span></td>
+  <td><div class="meter"><span style="width:51%"></span></div>
+      <span class="small">51% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16052400" class="more">
+  <td><b>Cherokee Lake</b><br><span class="small">Cook Co. · 142 ft</span></td>
+  <td><div class="meter"><span style="width:51%"></span></div>
+      <span class="small">51% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16080900" class="more">
+  <td><b>Little Saganaga Lake</b><br><span class="small">Cook Co. · 150 ft</span></td>
+  <td><div class="meter"><span style="width:50%"></span></div>
+      <span class="small">50% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16035400" class="more">
+  <td><b>Winchell Lake</b><br><span class="small">Cook Co. · 160 ft</span></td>
+  <td><div class="meter"><span style="width:49%"></span></div>
+      <span class="small">49% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16040600" class="more">
+  <td><b>Homer Lake</b><br><span class="small">Cook Co. · 22 ft</span></td>
+  <td><div class="meter"><span style="width:49%"></span></div>
+      <span class="small">49% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38052900" class="more">
+  <td><b>Snowbank Lake</b><br><span class="small">Lake Co. · 150 ft</span></td>
+  <td><div class="meter"><span style="width:48%"></span></div>
+      <span class="small">48% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69037200" class="more">
+  <td><b>Island Lake (Reservoir)</b><br><span class="small">St. Louis Co. · 94 ft</span></td>
+  <td><div class="meter"><span style="width:48%"></span></div>
+      <span class="small">48% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69037201" class="more">
+  <td><b>Island Lake Rsvr(W.Basin)</b><br><span class="small">St. Louis Co. · 94 ft</span></td>
+  <td><div class="meter"><span style="width:48%"></span></div>
+      <span class="small">48% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69037202" class="more">
+  <td><b>Island Lake Rsvr(E.Basin)</b><br><span class="small">St. Louis Co. · 94 ft</span></td>
+  <td><div class="meter"><span style="width:48%"></span></div>
+      <span class="small">48% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="69056500" class="more">
+  <td><b>Esquagama Lake</b><br><span class="small">St. Louis Co. · 90 ft</span></td>
+  <td><div class="meter"><span style="width:48%"></span></div>
+      <span class="small">48% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16075300" class="more">
+  <td><b>Gillis Lake</b><br><span class="small">Cook Co. · 180 ft</span></td>
+  <td><div class="meter"><span style="width:47%"></span></div>
+      <span class="small">47% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38022900" class="more">
+  <td><b>Little Knife Lake</b><br><span class="small">Lake Co. · 184 ft</span></td>
+  <td><div class="meter"><span style="width:47%"></span></div>
+      <span class="small">47% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="38040400" class="more">
+  <td><b>Knife Lake</b><br><span class="small">Lake Co. · 179 ft</span></td>
+  <td><div class="meter"><span style="width:47%"></span></div>
+      <span class="small">47% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16035600" class="more">
+  <td><b>Gunflint Lake</b><br><span class="small">Cook Co. · 200 ft</span></td>
+  <td><div class="meter"><span style="width:46%"></span></div>
+      <span class="small">46% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38081700" class="more">
+  <td><b>Crooked Lake</b><br><span class="small">Lake Co. · 165 ft</span></td>
+  <td><div class="meter"><span style="width:46%"></span></div>
+      <span class="small">46% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16044800" class="more">
+  <td><b>Loon Lake</b><br><span class="small">Cook Co. · 202 ft</span></td>
+  <td><div class="meter"><span style="width:45%"></span></div>
+      <span class="small">45% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16062900" class="more">
+  <td><b>Seagull Lake</b><br><span class="small">Cook Co. · 145 ft</span></td>
+  <td><div class="meter"><span style="width:45%"></span></div>
+      <span class="small">45% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16081100" class="more">
+  <td><b>Gabimichigami Lake</b><br><span class="small">Cook Co. · 209 ft</span></td>
+  <td><div class="meter"><span style="width:45%"></span></div>
+      <span class="small">45% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16018200" class="more">
+  <td><b>Ball Club Lake</b><br><span class="small">Cook Co. · 25 ft</span></td>
+  <td><div class="meter"><span style="width:44%"></span></div>
+      <span class="small">44% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="38022600" class="more">
+  <td><b>Kekekabic Lake</b><br><span class="small">Lake Co. · 195 ft</span></td>
+  <td><div class="meter"><span style="width:44%"></span></div>
+      <span class="small">44% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16015600" class="more">
+  <td><b>Two Island Lake</b><br><span class="small">Cook Co. · 27 ft</span></td>
+  <td><div class="meter"><span style="width:41%"></span></div>
+      <span class="small">41% of the cold it needs</span></td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16063300" class="more">
+  <td><b>Saganaga (1-8) (MN) Lake</b><br><span class="small">Cook Co. · 280 ft</span></td>
+  <td><div class="meter"><span style="width:41%"></span></div>
+      <span class="small">41% of the cold it needs</span></td>
+  <td class="chk ok">still dark</td></tr></tbody></table>
+<button id="fqMore" class="more-btn">Show all 157 lakes in the queue</button>
 
 <details><summary>Recently snowed over (73 lakes) — e.g. the Pequaywan lakes</summary>
 <div class="cards"><article class="card gone">
@@ -315,6 +1174,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 79 acres · 21 ft deep</p>
     <p><b>100%</b> white on Dec 14</p>
     <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69012800">Deep dive ›</button>
   </div>
 </article>
 <article class="card gone">
@@ -330,6 +1190,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 98 acres · 25 ft deep</p>
     <p><b>100%</b> white on Dec 14</p>
     <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69012900">Deep dive ›</button>
   </div>
 </article>
 <article class="card gone">
@@ -345,6 +1206,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">St. Louis Co. · 317 acres · 8 ft deep</p>
     <p><b>86%</b> white on Dec 14</p>
     <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="69000800">Deep dive ›</button>
   </div>
 </article>
 <article class="card gone">
@@ -360,6 +1222,7 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="sub">Lake Co. · 295 acres · 35 ft deep</p>
     <p><b>90%</b> white on Dec 14</p>
     <p class="small">Snow on the ground nearby: 0.4" (NOAA, Dec 14)</p>
+    <button class="dd" data-id="38040600">Deep dive ›</button>
   </div>
 </article></div></details>
 
@@ -367,16 +1230,81 @@ temperatures and lake depth). Slide each photo to compare.</p>
 Satellite: Sentinel-2 (European Space Agency, via Copernicus Data Space Ecosystem), photos dated on each image. Contains modified Copernicus Sentinel data 2026.
 Snow depth: NOAA NOHRSC snow analysis, 2026-12-14. Freeze estimate: temperatures from NOAA weather stations / Open-Meteo,
 lake depths from MN DNR LakeFinder. Lake outlines: MN DNR. Map © OpenStreetMap contributors.<br>
-Updated Dec 14, 2026 8:25 PM. A hobby project for local skaters — not an official ice report.
+Updated Dec 14, 2026 8:37 PM. A hobby project for local skaters — not an official ice report.
 </footer>
 </main>
+<div id="sheet" role="dialog" aria-modal="true"><div class="panel"><button class="close" aria-label="Close">✕</button>
+<div id="sheetBody"></div></div></div>
 <script>
-document.querySelectorAll('.cmp input').forEach(function(r) {
-  var box = r.parentNode, top = box.querySelector('img.top'), bar = box.querySelector('.bar');
-  r.addEventListener('input', function() {
-    top.style.clipPath = 'inset(0 0 0 ' + r.value + '%)'; bar.style.left = r.value + '%';
-  });
+// before/after sliders (also the ones inside the deep-dive panel)
+document.addEventListener('input', function(e) {
+  var r = e.target; if (!r.matches('.cmp input')) return;
+  var box = r.parentNode;
+  box.querySelector('img.top').style.clipPath = 'inset(0 0 0 ' + r.value + '%)';
+  box.querySelector('.bar').style.left = r.value + '%';
 });
+
+// ---- deep dive panel
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function d(s) { if (!s) return ''; var p = s.split('-'); return MON[+p[1]-1] + ' ' + (+p[2]); }
+var WORD = {dark:'mostly dark', snow:'mostly white', gray:'mostly gray (unclear)'};
+function sat(x) {
+  if (!x) return 'not seen (clouds)';
+  return WORD[x.cls] + ' — ' + x.dark + '% dark, ' + x.snow + '% white, ' + x.gray + '% gray (' + d(x.date) + ')';
+}
+function openLake(id) {
+  var i = INFO[id]; if (!i) return;
+  var h = '<h3>' + esc(i.n) + '</h3><p class="small">' + esc(i.co) + ' Co. · ' + i.ac.toLocaleString() +
+    ' acres · ' + (i.dep ? esc(i.dep) + ' ft max depth' : 'depth unknown') + '</p>';
+  h += '<h4>Freeze prediction (temperature only)</h4>';
+  if (i.need) {
+    var pct = Math.min(i.pct || 0, 100);
+    h += '<p><b>' + esc(i.st) + '</b></p><div class="meter"><span style="width:' + pct + '%"></span></div>' +
+      '<p>Cold so far: <b>' + i.cold + '</b> of about <b>' + i.need + '</b> degree-days it needs (' + i.pct + '%)' +
+      (i.togo > 0 ? ' — about ' + i.togo + ' days of typical cold to go' : '') + '.</p>' +
+      '<p class="small">Cold needed ' + esc(i.nsrc) + '. Cold so far ' + d(i.from) + '–' + d(i.to) +
+      ' at ' + esc(i.stn) + ' (' + esc(i.stkm) + ' km away).</p>';
+  } else { h += '<p>No temperature estimate for this lake yet.</p>'; }
+  h += '<h4>History</h4>';
+  var hist = [];
+  if (i.typ) hist.push('Usually freezes over around <b>' + esc(i.typ) + '</b> (MN DNR records).');
+  if (i.dnr) hist.push('DNR ice-in reported this season: <b>' + esc(i.dnr) + '</b>.');
+  if (i.hs != null) hist.push('Froze after the land was already snow-covered in <b>' + i.hs + '%</b> of ' + esc(i.hw) +
+    ' winters, so it often freezes bare.');
+  h += hist.length ? hist.map(function(t) { return '<p>' + t + '</p>'; }).join('') :
+    '<p>No DNR freeze records for this lake — its timing is estimated from its depth.</p>';
+  h += '<h4>Satellite (Sentinel-2)</h4><p>Before the snow: ' + sat(i.b) + '</p><p>After the snow: ' + sat(i.a) + '</p>';
+  if (i.pb && i.pa) h += '<div class="cmp"><img src="' + i.pb + '" alt="before"><img class="top" src="' + i.pa +
+    '" alt="after"><span class="tag l">' + d(i.b.date) + '</span><span class="tag r">' + d(i.a.date) +
+    '</span><input type="range" min="0" max="100" value="50" aria-label="Slide to compare"><div class="bar"></div></div>';
+  h += '<p class="small">Dark can be open water or new black ice — the satellite can\'t tell them apart.</p>';
+  h += '<h4>Snow</h4><p>' + (i.snow != null ? i.snow + '" on the ground nearby' + (i.snow > 1 ?
+    ' — likely snow on any ice' : '') : 'no reading') + ' <span class="small">(NOAA, ' + d(i.snowd) + ')</span></p>';
+  h += '<h4>Reports</h4>';
+  var reps = '';
+  if (i.rep) reps += '<p>' + d(i.rep.d) + ': ' + esc([i.rep.t, i.rep.in ? i.rep.in + '"' : '', i.rep.w].filter(Boolean).join(', ')) +
+    ' <span class="small">(' + esc(i.rep.src) + ')</span></p>';
+  (i.web || []).forEach(function(r) {
+    reps += '<p>' + d(r.d) + ': ' + esc(r.s) + ' — <i>' + esc(r.q) + '</i> <a href="' + esc(r.url) +
+      '" target="_blank" rel="noopener">' + esc(r.src) + '</a> <span class="small">(unverified)</span></p>';
+  });
+  h += reps || '<p>No reports collected for this lake yet.</p>';
+  h += '<div class="warnline">⚠ Nothing here means the ice is safe. Check thickness yourself as you go — MN DNR recommends 4"+ of new clear ice.</div>';
+  document.getElementById('sheetBody').innerHTML = h;
+  document.getElementById('sheet').classList.add('open');
+  document.querySelector('#sheet .panel').scrollTop = 0;
+}
+function closeSheet() { document.getElementById('sheet').classList.remove('open'); }
+document.querySelector('#sheet .close').onclick = closeSheet;
+document.getElementById('sheet').onclick = function(e) { if (e.target.id === 'sheet') closeSheet(); };
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSheet(); });
+document.addEventListener('click', function(e) {
+  var t = e.target.closest('.dd, table.fq tr[data-id]'); if (t) openLake(t.getAttribute('data-id'));
+});
+var more = document.getElementById('fqMore');
+if (more) more.onclick = function() { document.getElementById('fq').classList.add('all'); more.remove(); };
 var COL = {dark:'#2f6fc0', snow:'#ffffff', gray:'#9aa7b3', none:'transparent'};
 var map = L.map('map', {scrollWheelZoom:false}).setView([47.6, -91.6], 7);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:14, className:'darktiles',
@@ -388,10 +1316,8 @@ function style(f) {
           dashArray: c === 'none' ? '3' : null, fillColor: COL[c], fillOpacity: c === 'none' ? 0 : 0.95};
 }
 var layer = L.geoJSON(lakes, {style: style, onEachFeature: function(f, l) {
-  var p = f.properties, word = {dark:'dark', snow:'white', gray:'gray', none:'not seen (clouds)'};
-  l.bindPopup('<b>' + p.n + '</b>' + (p.dep ? ' · ' + p.dep + ' ft deep' : '') +
-    '<br>Before snow: ' + word[p.b] + (p.bd ? ' (' + p.bd + ')' : '') +
-    '<br>After: ' + word[p.a] + (p.ad ? ' (' + p.ad + ', ' + p.dk + '% dark, ' + p.sn + '% white)' : ''));
+  l.bindTooltip(esc(f.properties.n), {sticky: true});
+  l.on('click', function() { openLake(f.properties.id); });
 }}).addTo(map);
 map.fitBounds(layer.getBounds());
 function setWhen(w) {
