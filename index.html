@@ -48,6 +48,22 @@ h3 { font-size:17px; margin:0; }
 .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; margin-top:12px; }
 .card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
 .card .cmp { border-radius:0; }
+.zc { position:relative; overflow:hidden; border-radius:10px; background:#111; user-select:none; -webkit-user-select:none;
+      cursor:ew-resize; touch-action:pan-y; }
+.zc.zoomed { cursor:grab; touch-action:none; } .zc.zoomed.moving { cursor:grabbing; }
+.zc .pane img { display:block; width:100%; height:auto; transform-origin:0 0; -webkit-user-drag:none; }
+.zc .pane.top { position:absolute; inset:0; background:#111; clip-path:inset(0 0 0 50%); }
+.zc .pane.top img { height:100%; }
+.zc input { position:absolute; opacity:0; pointer-events:none; width:1px; height:1px; }
+.zc .bar { position:absolute; top:0; bottom:0; left:50%; width:44px; margin-left:-22px; cursor:ew-resize; touch-action:none; }
+.zc .bar::before { content:""; position:absolute; top:0; bottom:0; left:21px; width:2px; background:#fff; }
+.zc .bar::after { content:"⇆"; position:absolute; top:50%; left:6px; width:32px; height:32px; margin-top:-16px;
+                  border-radius:50%; background:#fff; color:#14202b; display:flex; align-items:center; justify-content:center; }
+.zc input:focus-visible ~ .bar::after { outline:3px solid #6fb1ff; }
+.zb { position:absolute; right:8px; bottom:8px; display:flex; flex-direction:column; gap:6px; }
+.zb button { width:40px; height:40px; border:0; border-radius:8px; background:rgba(255,255,255,.94); color:#14202b;
+             font-size:22px; line-height:1; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.4); touch-action:manipulation; }
+.zb button:disabled { opacity:.45; cursor:default; }
 .card .meta { padding:10px 12px 12px; }
 .card.queue { border-top:4px solid var(--dark); }
 .card.partial { border-top:4px solid #6c8fb5; }
@@ -117,13 +133,17 @@ the next places to look for bare ice.</p>
 <h2>Slide to see the change</h2>
 <p class="small">Left: best clear views before the snow (Nov 10–Dec 11).
 Right: Dec 14. The whole NE Minnesota study area, Duluth (bottom) to the Canadian border.</p>
-<div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/overview_before_2026-11-10_2026-12-11_w3296.png" alt="Before snow">
-  <img class="top" src="follow/overview_after_2026-12-14_w3296.png" alt="Dec 14">
+<div class="zc" id="zc">
+  <div class="pane"><img src="follow/overview_before_2026-11-10_2026-12-11_w3296.png" data-src="follow/overview_before_2026-11-10_2026-12-11_w3296_zoom.jpg" alt="Before snow" draggable="false"></div>
+  <div class="pane top"><img src="follow/overview_after_2026-12-14_w3296.png" data-src="follow/overview_after_2026-12-14_w3296_zoom.jpg" alt="Dec 14" draggable="false"></div>
   <span class="tag l">Before snow</span><span class="tag r">Dec 14</span>
   <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
   <div class="bar"></div>
+  <div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button
+    data-z="reset" aria-label="Show the whole area">⤢</button></div>
 </div>
+<p class="small">Pinch, double-tap or use + and − to zoom. Once zoomed in, drag the picture to move around and drag the
+white handle to compare.</p>
 
 <section class="how">
 <h2>How this works</h2>
@@ -976,7 +996,7 @@ ice thick enough to skate. Tap a row for details.</p>
 Satellite: Sentinel-2 (European Space Agency, via Copernicus Data Space Ecosystem), photos dated on each image. Contains modified Copernicus Sentinel data 2026.
 Snow depth: NOAA NOHRSC snow analysis, 2026-12-15. Freeze estimate: temperatures from NOAA weather stations, forecast from Open-Meteo,
 lake depths from MN DNR LakeFinder. Lake outlines: MN DNR. Map © OpenStreetMap contributors.<br>
-Updated Dec 15, 2026 9:48 PM. A hobby project for local skaters — not an official ice report.
+Updated Dec 15, 2026 9:50 PM. A hobby project for local skaters — not an official ice report.
 </footer>
 </main>
 <div id="sheet" role="dialog" aria-modal="true"><div class="panel"><button class="close" aria-label="Close">✕</button>
@@ -989,6 +1009,77 @@ document.addEventListener('input', function(e) {
   box.querySelector('img.top').style.clipPath = 'inset(0 0 0 ' + r.value + '%)';
   box.querySelector('.bar').style.left = r.value + '%';
 });
+
+// ---- the big before/after view: compare, zoom (pinch, double-tap, buttons, trackpad pinch) and move around
+(function() {
+  var box = document.getElementById('zc'), imgs = box.querySelectorAll('.pane img'), top = box.querySelector('.pane.top');
+  var bar = box.querySelector('.bar'), range = box.querySelector('input'), MAX = 8;
+  var z = 1, x = 0, y = 0, split = 50, sharp = false, pts = new Map(), mode = null, last = null, lastTap = null, moved = 0;
+  function draw() {
+    var W = box.clientWidth, H = box.clientHeight;
+    x = Math.min(0, Math.max(W - W * z, x)); y = Math.min(0, Math.max(H - H * z, y));
+    imgs.forEach(function(i) { i.style.transform = z > 1 ? 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')' : ''; });
+    top.style.clipPath = 'inset(0 0 0 ' + split + '%)'; bar.style.left = split + '%';
+    box.classList.toggle('zoomed', z > 1);
+    box.querySelector('[data-z=in]').disabled = z >= MAX;
+    box.querySelector('[data-z=out]').disabled = box.querySelector('[data-z=reset]').disabled = z <= 1;
+    if (z > 1 && !sharp) {           // fetch the sharper pictures the first time someone zooms
+      sharp = true;
+      imgs.forEach(function(i) { var n = new Image(); n.onload = function() { i.src = n.src; }; n.src = i.dataset.src; });
+    }
+  }
+  function at(e) { var r = box.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+  function zoomTo(nz, p) {            // keep the point under the finger in place
+    nz = Math.min(MAX, Math.max(1, nz)); x = p.x - (p.x - x) * nz / z; y = p.y - (p.y - y) * nz / z; z = nz; draw();
+  }
+  function setSplit(px) { split = Math.min(100, Math.max(0, 100 * px / box.clientWidth)); range.value = split; draw(); }
+  function pair() { var a = Array.from(pts.values());
+    return {d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2}; }
+  box.addEventListener('pointerdown', function(e) {
+    if (e.target.closest('.zb') || e.button > 0) return;
+    var p = at(e); pts.set(e.pointerId, p); box.setPointerCapture(e.pointerId);
+    if (pts.size === 2) { mode = 'pinch'; last = pair(); return; }
+    if (pts.size > 2) return;
+    moved = 0; last = p; mode = e.target === bar || z === 1 ? 'split' : 'pan';
+    if (mode === 'pan') box.classList.add('moving');
+  });
+  box.addEventListener('pointermove', function(e) {
+    if (!pts.has(e.pointerId)) return;
+    var p = at(e); pts.set(e.pointerId, p);
+    if (mode === 'pinch' && pts.size === 2) {
+      var n = pair(); x += n.x - last.x; y += n.y - last.y; zoomTo(z * n.d / last.d, n); last = n; moved = 99;
+    } else if (mode === 'split' || mode === 'pan') {
+      moved += Math.abs(p.x - last.x) + Math.abs(p.y - last.y);
+      if (mode === 'split') { if (moved > 4) setSplit(p.x); } else { x += p.x - last.x; y += p.y - last.y; draw(); }
+      last = p;
+    }
+  });
+  function up(e) {
+    if (!pts.delete(e.pointerId)) return;
+    box.classList.remove('moving');
+    if (e.type === 'pointerup' && moved < 8 && mode !== 'pinch') {      // a tap: two quick ones zoom in
+      var p = at(e), t = Date.now();
+      if (lastTap && t - lastTap.t < 350 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 40) {
+        zoomTo(z >= MAX ? 1 : z * 2, p); lastTap = null;
+      } else { lastTap = {t: t, x: p.x, y: p.y}; }
+    }
+    mode = pts.size === 1 && z > 1 ? 'pan' : null;        // one finger left after a pinch: keep moving
+    if (mode) { last = Array.from(pts.values())[0]; moved = 99; }
+  }
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  box.addEventListener('wheel', function(e) {          // trackpad pinch or Ctrl + wheel; plain scrolling still scrolls the page
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault(); zoomTo(z * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) / 100), at(e));
+  }, {passive: false});
+  box.querySelector('.zb').addEventListener('click', function(e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var c = {x: box.clientWidth / 2, y: box.clientHeight / 2};
+    zoomTo(b.dataset.z === 'in' ? z * 1.6 : b.dataset.z === 'out' ? z / 1.6 : 1, c);
+  });
+  range.addEventListener('input', function() { split = +range.value; draw(); });
+  window.addEventListener('resize', draw);
+  draw();
+})();
 
 // ---- deep dive panel
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
