@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sawyer County, WI lakes from space — where's the bare ice?</title>
+<meta property="og:title" content="Sawyer County, WI lakes from space">
+<meta property="og:description" content="Newest clear satellite look at 39 Hayward-area lakes, with snow depth.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://lakesk8er.github.io/lake-ice/sawyer.html">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="sawyer/lakes.js"></script>
+<style>
+:root { --ink:#14202b; --muted:#5b6875; --line:#dfe5ea; --bg:#f4f7f9; --dark:#1c4f8a; --snow:#ffffff;
+        --gray:#9aa7b3; --warn:#8a3b00; --warnbg:#fff3e6; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+       color:var(--ink); background:var(--bg); }
+main { max-width:760px; margin:0 auto; padding:0 16px 48px; }
+.safety { background:var(--warnbg); color:var(--warn); border-bottom:1px solid #f0c9a0;
+          padding:10px 16px; font-size:14px; }
+.safety div { max-width:760px; margin:0 auto; }
+.tabs { display:flex; gap:6px; max-width:760px; margin:0 auto; padding:10px 16px 0; }
+.tabs a { padding:5px 12px; border-radius:20px; font-size:14px; text-decoration:none; color:var(--ink);
+          border:1px solid var(--line); background:#fff; }
+.tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+h1 { font-size:28px; line-height:1.15; margin:24px 0 8px; }
+h2 { font-size:20px; margin:36px 0 4px; }
+h3 { font-size:17px; margin:0; }
+.lede { font-size:18px; margin:0 0 6px; }
+.small, .sub { font-size:13px; color:var(--muted); margin:2px 0; }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:18px 0; }
+.stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; }
+.stat b { font-size:28px; display:block; line-height:1.1; }
+.stat.dk b { color:var(--dark); }
+.dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px;
+       border:1px solid #7d8a96; vertical-align:baseline; }
+.cmp { position:relative; overflow:hidden; border-radius:10px; background:#111; user-select:none; }
+.cmp img { display:block; width:100%; height:auto; }
+.cmp img.top { position:absolute; inset:0; height:100%; object-fit:cover; clip-path:inset(0 0 0 50%); }
+.cmp input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0; }
+.cmp .bar { position:absolute; top:0; bottom:0; left:50%; width:2px; background:#fff;
+            box-shadow:0 0 4px rgba(0,0,0,.6); pointer-events:none; }
+.cmp .bar::after { content:"⇆"; position:absolute; top:50%; left:-15px; width:32px; height:32px;
+            margin-top:-16px; border-radius:50%; background:#fff; color:#14202b; font-size:16px;
+            display:flex; align-items:center; justify-content:center; box-shadow:0 1px 4px rgba(0,0,0,.4); }
+.tag { position:absolute; top:8px; background:rgba(0,0,0,.6); color:#fff; font-size:12px;
+       padding:2px 8px; border-radius:20px; pointer-events:none; }
+.tag.l { left:8px; } .tag.r { right:8px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; margin-top:12px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.card .cmp { border-radius:0; }
+.zc { position:relative; overflow:hidden; border-radius:10px; background:#111; user-select:none; -webkit-user-select:none;
+      cursor:ew-resize; touch-action:pan-y; }
+.zc.zoomed { cursor:grab; touch-action:none; } .zc.zoomed.moving { cursor:grabbing; }
+.zc .pane img { display:block; width:100%; height:auto; transform-origin:0 0; -webkit-user-drag:none; }
+.zc .pane.top { position:absolute; inset:0; background:#111; clip-path:inset(0 0 0 50%); }
+.zc .pane.top img { height:100%; }
+.zc input { position:absolute; opacity:0; pointer-events:none; width:1px; height:1px; }
+.zc .bar { position:absolute; top:0; bottom:0; left:50%; width:44px; margin-left:-22px; cursor:ew-resize; touch-action:none; }
+.zc .bar::before { content:""; position:absolute; top:0; bottom:0; left:21px; width:2px; background:#fff; }
+.zc .bar::after { content:"⇆"; position:absolute; top:50%; left:6px; width:32px; height:32px; margin-top:-16px;
+                  border-radius:50%; background:#fff; color:#14202b; display:flex; align-items:center; justify-content:center; }
+.zc input:focus-visible ~ .bar::after { outline:3px solid #6fb1ff; }
+.zb { position:absolute; right:8px; bottom:8px; display:flex; flex-direction:column; gap:6px; }
+.zb button { width:40px; height:40px; border:0; border-radius:8px; background:rgba(255,255,255,.94); color:#14202b;
+             font-size:22px; line-height:1; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.4); touch-action:manipulation; }
+.zb button:disabled { opacity:.45; cursor:default; }
+.card .meta { padding:10px 12px 12px; }
+.card.queue { border-top:4px solid var(--dark); }
+.card.partial { border-top:4px solid #6c8fb5; }
+.card.gone { border-top:4px solid #c8d1d9; }
+.card .meta p { margin:4px 0 0; }
+#map { height:440px; border-radius:12px; border:1px solid var(--line); margin-top:10px; background:#1b2430; }
+#map .darktiles { filter: invert(1) hue-rotate(180deg) brightness(0.75) contrast(0.9); }
+.toggle { display:flex; gap:6px; margin-top:12px; }
+.toggle button { flex:1; padding:9px; border-radius:8px; border:1px solid var(--line); background:#fff;
+                 font:inherit; font-size:15px; cursor:pointer; }
+.toggle button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+.legend { font-size:13px; color:var(--muted); margin-top:6px; }
+details { margin-top:10px; } summary { cursor:pointer; font-weight:600; }
+footer { margin-top:40px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; }
+.how { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 14px 6px; margin:18px 0; }
+.how h2 { margin:0 0 6px; font-size:18px; }
+.formula { background:#eef3f8; border-radius:8px; padding:10px 12px; font-size:15px; margin:6px 0 10px; }
+.steps { list-style:none; padding:0; margin:0; counter-reset:s; }
+.steps li { position:relative; padding:0 0 10px 34px; font-size:14px; }
+.steps li::before { counter-increment:s; content:counter(s); position:absolute; left:0; top:0; width:24px; height:24px;
+                    border-radius:50%; background:var(--ink); color:#fff; font-size:13px; font-weight:700;
+                    display:flex; align-items:center; justify-content:center; }
+.dd { margin-top:8px; padding:6px 12px; border-radius:20px; border:1px solid var(--dark); background:#fff;
+      color:var(--dark); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+table.fq { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line);
+           border-radius:12px; overflow:hidden; margin-top:10px; font-size:14px; }
+table.fq th { text-align:left; font-size:12px; color:var(--muted); font-weight:600; padding:8px 10px;
+              border-bottom:1px solid var(--line); background:#fafbfc; }
+table.fq td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.fq tr[data-id] { cursor:pointer; } table.fq tr[data-id]:hover { background:#f6f9fc; }
+table.fq tr.more { display:none; } table.fq.all tr.more { display:table-row; }
+.meter { height:8px; background:#e5eaef; border-radius:4px; overflow:hidden; margin:4px 0 2px; min-width:70px; }
+.meter span { display:block; height:100%; background:var(--dark); }
+.chk { font-size:13px; white-space:nowrap; } .chk.ok::before { content:"✓ "; color:#2a7a3b; }
+.chk.miss { color:#8a5a00; }
+.more-btn { margin-top:8px; width:100%; padding:9px; border-radius:8px; border:1px solid var(--line);
+            background:#fff; font:inherit; font-size:14px; cursor:pointer; }
+#sheet { position:fixed; inset:0; background:rgba(10,20,30,.45); display:none; z-index:2000; }
+#sheet.open { display:block; }
+#sheet .panel { position:absolute; left:0; right:0; bottom:0; max-height:88vh; overflow:auto; background:#fff;
+                border-radius:16px 16px 0 0; padding:16px 16px 28px; max-width:760px; margin:0 auto; }
+#sheet .close { position:sticky; top:0; float:right; border:0; background:#eef1f4; border-radius:50%;
+                width:32px; height:32px; font-size:18px; cursor:pointer; }
+#sheet h3 { font-size:22px; margin:0 0 2px; }
+#sheet h4 { margin:16px 0 4px; font-size:15px; }
+#sheet p { margin:3px 0; font-size:14px; }
+#sheet .cmp { margin-top:8px; }
+#sheet .warnline { margin-top:16px; font-size:12px; color:var(--warn); background:var(--warnbg); padding:8px; border-radius:8px; }
+</style>
+<style>
+img.county { display:block; width:100%; height:auto; border-radius:10px; margin-top:8px; }
+.sbar { display:flex; height:8px; border-radius:4px; overflow:hidden; border:1px solid var(--line); margin:4px 0 2px;
+        min-width:90px; background:#e5eaef; }
+td.ph { width:96px; padding-right:0; } td.ph img { width:96px; height:72px; object-fit:cover; border-radius:6px; display:block; }
+@media (max-width:520px) { td.ph { width:64px; } td.ph img { width:64px; height:52px; }
+  table.fq td { padding:8px 6px; } }
+.reports li { font-size:14px; margin:4px 0; }
+.leaflet-popup-content img { width:100%; border-radius:6px; margin-top:6px; }
+</style></head><body>
+<div class="safety"><div><b>⚠ Satellites can't measure ice thickness.</b> "Dark" can be open water <i>or</i> new
+black ice — from space they look the same. MN DNR recommends at least 4" of new clear ice for skating
+(double that for white ice). Nothing here means a lake is safe: always check thickness yourself as you go.</div></div>
+<nav class="tabs"><a href="./">NE Minnesota</a><a href="sawyer.html" class="on">Sawyer Co., Wisconsin</a></nav>
+<main>
+<h1>Sawyer County, Wisconsin: lakes from space</h1>
+<p class="lede">Newest clear satellite look: <b>Nov 28</b> (22 days ago), with 37 of 39 lakes visible through the clouds. On that day <b>37</b> were mostly dark (open water or new black ice) and <b>0</b> mostly white (snow or white ice).</p>
+<p class="small">Snow on the lakes (NOAA, 2026-12-20): 39 of 39 lakes have 1" or less
+(deepest 0.8"). Recent highs at Hayward: Dec 17 30°F, Dec 18 23°F, Dec 19 37°F (warm days soften ice).</p>
+<p class="small">This page shows satellite and snow only. There's no freeze forecast here yet: Wisconsin has no long
+freeze-date records like Minnesota's, so we can't say when these lakes should freeze.</p>
+
+<h2>The county from space</h2>
+<p class="small">Nov 28. <a href="sawyer/county_2026-11-28_40m.jpg">Open full size</a> to zoom in.</p><a href="sawyer/county_2026-11-28_40m.jpg"><img class="county" src="sawyer/county_2026-11-28_40m.jpg" alt="Sawyer County from space, Nov 28"></a>
+
+<h2>Lake by lake</h2>
+<div id="map"></div>
+<p class="legend"><span class="dot" style="background:var(--dark)"></span>dark (open water or new black ice)
+ &nbsp;<span class="dot" style="background:var(--snow)"></span>white (snow or white ice)
+ &nbsp;<span class="dot" style="background:var(--gray)"></span>gray (unclear) &nbsp;
+ <span class="dot" style="background:#d2c8e6"></span>cloud. Colors show <b>where on each lake</b>, from each lake's
+ newest clear look (Nov 28). Tap a lake for its photo.</p>
+
+<table class="fq"><thead><tr><th></th><th>Lake</th><th>Newest clear satellite look</th></tr></thead>
+<tbody><tr data-id="WI2399700"><td class="ph"><img src="sawyer/WI2399700_2026-11-28.jpg" alt="Lake Chippewa (Chippewa Flowage) from space, Nov 28" loading="lazy"></td><td><b>Lake Chippewa (Chippewa Flowage)</b><br><span class="sub">13,619 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2390800"><td class="ph"><img src="sawyer/WI2390800_2026-11-28.jpg" alt="Lac Courte Oreilles from space, Nov 28" loading="lazy"></td><td><b>Lac Courte Oreilles</b><br><span class="sub">5,140 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2395600"><td class="ph"><img src="sawyer/WI2395600_2026-11-28.jpg" alt="Round Lake from space, Nov 28" loading="lazy"></td><td><b>Round Lake</b><br><span class="sub">3,295 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2391200"><td class="ph"><img src="sawyer/WI2391200_2026-11-28.jpg" alt="Grindstone Lake from space, Nov 28" loading="lazy"></td><td><b>Grindstone Lake</b><br><span class="sub">3,177 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2704200"><td class="ph"><img src="sawyer/WI2704200_2026-11-28.jpg" alt="Nelson Lake (Totagatic Flow) from space, Nov 28" loading="lazy"></td><td><b>Nelson Lake (Totagatic Flow)</b><br><span class="sub">2,716 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2113300"><td class="ph"><img src="sawyer/WI2113300_2026-11-28.jpg" alt="Lake Chetac from space, Nov 28" loading="lazy"></td><td><b>Lake Chetac</b><br><span class="sub">2,400 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2420600"><td class="ph"><img src="sawyer/WI2420600_2026-11-28.jpg" alt="Moose Lake from space, Nov 28" loading="lazy"></td><td><b>Moose Lake</b><br><span class="sub">1,560 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:92%;background:var(--dark)"></span><span style="width:8%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">92% dark · 8% gray · 0% white</span></td></tr>
+<tr data-id="WI2418600"><td class="ph"><img src="sawyer/WI2418600_2026-11-28.jpg" alt="Lost Land Lake from space, Nov 28" loading="lazy"></td><td><b>Lost Land Lake</b><br><span class="sub">1,264 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2435700"><td class="ph"><img src="sawyer/WI2435700_2026-11-28.jpg" alt="Spider Lake from space, Nov 28" loading="lazy"></td><td><b>Spider Lake</b><br><span class="sub">1,195 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2417000"><td class="ph"><img src="sawyer/WI2417000_2026-11-28.jpg" alt="Teal Lake from space, Nov 28" loading="lazy"></td><td><b>Teal Lake</b><br><span class="sub">1,025 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2435000"><td class="ph"><img src="sawyer/WI2435000_2026-11-28.jpg" alt="Tiger Cat Flowage from space, Nov 28" loading="lazy"></td><td><b>Tiger Cat Flowage</b><br><span class="sub">1,012 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2393200"><td class="ph"><img src="sawyer/WI2393200_2026-11-28.jpg" alt="Sand Lake from space, Nov 28" loading="lazy"></td><td><b>Sand Lake</b><br><span class="sub">950 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2393500"><td class="ph"><img src="sawyer/WI2393500_2026-11-28.jpg" alt="Sissabagama Lake from space, Nov 28" loading="lazy"></td><td><b>Sissabagama Lake</b><br><span class="sub">805 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2392000"><td class="ph"><img src="sawyer/WI2392000_2026-11-28.jpg" alt="Whitefish Lake from space, Nov 28" loading="lazy"></td><td><b>Whitefish Lake</b><br><span class="sub">800 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2381100"><td class="ph"><img src="sawyer/WI2381100_2026-11-28.jpg" alt="Winter Lake (Price Flowage) from space, Nov 28" loading="lazy"></td><td><b>Winter Lake (Price Flowage)</b><br><span class="sub">734 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2046600"><td class="ph"><img src="sawyer/WI2046600_2026-11-28.jpg" alt="Windigo Lake from space, Nov 28" loading="lazy"></td><td><b>Windigo Lake</b><br><span class="sub">503 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2434800"><td class="ph"><img src="sawyer/WI2434800_2026-11-28.jpg" alt="Mud Lake from space, Nov 28" loading="lazy"></td><td><b>Mud Lake</b><br><span class="sub">464 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2703500"><td class="ph"></td><td><b>Totagatic Flowage</b><br><span class="sub">453 acres · 0.4" snow</span></td><td><span class="sub">no clear look yet (clouds)</span></td></tr>
+<tr data-id="WI2374600"><td class="ph"><img src="sawyer/WI2374600_2026-11-28.jpg" alt="Deer Lake from space, Nov 28" loading="lazy"></td><td><b>Deer Lake</b><br><span class="sub">420 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2431600"><td class="ph"><img src="sawyer/WI2431600_2026-11-28.jpg" alt="Scott Lake from space, Nov 28" loading="lazy"></td><td><b>Scott Lake</b><br><span class="sub">414 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2275100"><td class="ph"><img src="sawyer/WI2275100_2026-11-28.jpg" alt="Connors Lake from space, Nov 28" loading="lazy"></td><td><b>Connors Lake</b><br><span class="sub">410 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2423000"><td class="ph"><img src="sawyer/WI2423000_2026-11-28.jpg" alt="Ghost Lake from space, Nov 28" loading="lazy"></td><td><b>Ghost Lake</b><br><span class="sub">384 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2436900"><td class="ph"><img src="sawyer/WI2436900_2026-11-28.jpg" alt="Crane Lake from space, Nov 28" loading="lazy"></td><td><b>Crane Lake</b><br><span class="sub">353 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2402200"><td class="ph"><img src="sawyer/WI2402200_2026-11-28.jpg" alt="Blaisdell Lake from space, Nov 28" loading="lazy"></td><td><b>Blaisdell Lake</b><br><span class="sub">341 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2726100"><td class="ph"><img src="sawyer/WI2726100_2026-11-28.jpg" alt="Smith Lake from space, Nov 28" loading="lazy"></td><td><b>Smith Lake</b><br><span class="sub">326 acres · 0.8" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2394100"><td class="ph"><img src="sawyer/WI2394100_2026-11-28.jpg" alt="Little Sissabagama Lake from space, Nov 28" loading="lazy"></td><td><b>Little Sissabagama Lake</b><br><span class="sub">308 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:96%;background:var(--dark)"></span><span style="width:4%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">96% dark · 4% gray · 0% white</span></td></tr>
+<tr data-id="WI1835700"><td class="ph"><img src="sawyer/WI1835700_2026-11-28.jpg" alt="Blueberry Lake from space, Nov 28" loading="lazy"></td><td><b>Blueberry Lake</b><br><span class="sub">292 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2275300"><td class="ph"><img src="sawyer/WI2275300_2026-11-28.jpg" alt="Lake of the Pines from space, Nov 28" loading="lazy"></td><td><b>Lake of the Pines</b><br><span class="sub">273 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2401100"><td class="ph"><img src="sawyer/WI2401100_2026-11-28.jpg" alt="Fishtrap Lake from space, Nov 28" loading="lazy"></td><td><b>Fishtrap Lake</b><br><span class="sub">263 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white · 9% under cloud</span></td></tr>
+<tr data-id="WI2435800"><td class="ph"><img src="sawyer/WI2435800_2026-11-28.jpg" alt="Clear Lake from space, Nov 28" loading="lazy"></td><td><b>Clear Lake</b><br><span class="sub">250 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2277400"><td class="ph"><img src="sawyer/WI2277400_2026-11-28.jpg" alt="Swamp Lake from space, Nov 28" loading="lazy"></td><td><b>Swamp Lake</b><br><span class="sub">249 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2390500"><td class="ph"><img src="sawyer/WI2390500_2026-11-28.jpg" alt="Little Lac Courte Oreilles from space, Nov 28" loading="lazy"></td><td><b>Little Lac Courte Oreilles</b><br><span class="sub">221 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2727600"><td class="ph"></td><td><b>Unnamed T41n R08w S09-14</b><br><span class="sub">218 acres · 0.4" snow</span></td><td><span class="sub">no clear look yet (clouds)</span></td></tr>
+<tr data-id="WI2429300"><td class="ph"><img src="sawyer/WI2429300_2026-11-28.jpg" alt="Lower Clam Lake from space, Nov 28" loading="lazy"></td><td><b>Lower Clam Lake</b><br><span class="sub">214 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2395100"><td class="ph"><img src="sawyer/WI2395100_2026-11-28.jpg" alt="Osprey Lake from space, Nov 28" loading="lazy"></td><td><b>Osprey Lake</b><br><span class="sub">214 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2400000"><td class="ph"><img src="sawyer/WI2400000_2026-11-28.jpg" alt="Barker Lake from space, Nov 28" loading="lazy"></td><td><b>Barker Lake</b><br><span class="sub">213 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2436700"><td class="ph"><img src="sawyer/WI2436700_2026-11-28.jpg" alt="Tyner Lake from space, Nov 28" loading="lazy"></td><td><b>Tyner Lake</b><br><span class="sub">211 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:99%;background:var(--dark)"></span><span style="width:1%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">99% dark · 1% gray · 0% white</span></td></tr>
+<tr data-id="WI2277600"><td class="ph"><img src="sawyer/WI2277600_2026-11-28.jpg" alt="Evergreen Lake from space, Nov 28" loading="lazy"></td><td><b>Evergreen Lake</b><br><span class="sub">204 acres · 0.0" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr>
+<tr data-id="WI2724900"><td class="ph"><img src="sawyer/WI2724900_2026-11-28.jpg" alt="Spring Lake from space, Nov 28" loading="lazy"></td><td><b>Spring Lake</b><br><span class="sub">202 acres · 0.4" snow</span></td><td>Nov 28 <span class="sub">(22 days ago)</span><div class="sbar"><span style="width:100%;background:var(--dark)"></span><span style="width:0%;background:var(--gray)"></span><span style="width:0%;background:#fff"></span></div><span class="sub">100% dark · 0% gray · 0% white</span></td></tr></tbody></table>
+
+<h2>Local reports</h2>
+<p class="small">Hayward Lakes Outdoor Report (area-wide, unverified), newest first.</p>
+<ul class="reports"><li><b>Dec 15:</b> open water — <a href="https://haywardlakes.com/blog/hayward-lakes-outdoor-report-12-14-2026/" rel="noopener">Hayward Lakes Outdoor Report 12-14-2026</a></li><li><b>Dec 7:</b> open water, skim ice — <a href="https://haywardlakes.com/blog/hayward-lakes-outdoor-report-12-7-2026/" rel="noopener">Hayward Lakes Outdoor Report 12-7-2026</a></li><li><b>Dec 1:</b> skim ice — <a href="https://haywardlakes.com/blog/hayward-lakes-outdoor-report-11-30-2026/" rel="noopener">Hayward Lakes Outdoor Report 11-30-2026</a></li></ul>
+
+<footer>
+Satellite: Sentinel-2 (European Space Agency, via Copernicus Data Space Ecosystem), 30 m reading,
+photos dated on each image. Contains modified Copernicus Sentinel data 2026. Snow depth: NOAA NOHRSC snow analysis, 2026-12-20.
+Temperatures: Open-Meteo. Lake outlines: Wisconsin DNR 24K Hydrography (lakes of 200+ acres).
+Map © OpenStreetMap contributors.<br>
+Updated Dec 20, 2026 10:00 AM. A hobby project for local skaters — not an official ice report. Not affiliated with WI DNR, MN DNR, NOAA or ESA.
+No guarantee that any information here is correct or current. Ice conditions change fast: use at your own risk.
+</footer>
+</main>
+<script>
+document.addEventListener('input', function(e) {
+  var r = e.target; if (!r.matches('.cmp input')) return;
+  var box = r.parentNode;
+  box.querySelector('img.top').style.clipPath = 'inset(0 0 0 ' + r.value + '%)';
+  box.querySelector('.bar').style.left = r.value + '%';
+});
+var map = L.map('map', {scrollWheelZoom: false});
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {maxZoom: 16, attribution: '© OpenStreetMap contributors'}).addTo(map);
+L.imageOverlay('sawyer/surface_2026-11-28.png', [[45.629192761471366, -91.5683268218557], [46.1591494507128, -90.67276146374378]]).addTo(map);
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function nice(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); }
+function popup(id) {
+  var i = SINFO[id], h = '<b>' + esc(i.name) + '</b><br>' + i.acres.toLocaleString() + ' acres';
+  if (i.look) h += '<br>Newest clear look ' + nice(i.look.date) + ': ' + i.look.dark + '% dark, ' + i.look.gray +
+                   '% gray, ' + i.look.snow + '% white';
+  else h += '<br>' + (i.small ? 'Too narrow for the satellite reading' : 'No clear look yet (clouds)');
+  h += '<br>Snow: ' + (i.snow === null ? 'no reading' : i.snow + '"');
+  if (i.photo) h += '<img src="' + i.photo + '" alt="">';
+  return h;
+}
+var layer = L.geoJSON(SAWYER, {
+  style: {color: '#14202b', weight: 1, fillOpacity: 0},
+  onEachFeature: function(f, l) { l.bindPopup(popup(f.properties.id), {maxWidth: 260}); }
+}).addTo(map);
+map.fitBounds(layer.getBounds(), {padding: [10, 10]});
+var byId = {}; layer.eachLayer(function(l) { byId[l.feature.properties.id] = l; });
+document.querySelectorAll('tr[data-id]').forEach(function(tr) {
+  tr.addEventListener('click', function() {
+    var l = byId[tr.dataset.id]; if (!l) return;
+    map.once('moveend', function() { l.openPopup(); });
+    map.fitBounds(l.getBounds(), {maxZoom: 13, paddingTopLeft: [0, 220]});
+    document.getElementById('map').scrollIntoView({behavior: 'smooth', block: 'center'});
+  });
+});
+</script>
+</body></html>

@@ -22,6 +22,10 @@ main { max-width:760px; margin:0 auto; padding:0 16px 48px; }
 .safety { background:var(--warnbg); color:var(--warn); border-bottom:1px solid #f0c9a0;
           padding:10px 16px; font-size:14px; }
 .safety div { max-width:760px; margin:0 auto; }
+.tabs { display:flex; gap:6px; max-width:760px; margin:0 auto; padding:10px 16px 0; }
+.tabs a { padding:5px 12px; border-radius:20px; font-size:14px; text-decoration:none; color:var(--ink);
+          border:1px solid var(--line); background:#fff; }
+.tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
 h1 { font-size:28px; line-height:1.15; margin:24px 0 8px; }
 h2 { font-size:20px; margin:36px 0 4px; }
 h3 { font-size:17px; margin:0; }
@@ -116,6 +120,7 @@ table.fq tr.more { display:none; } table.fq.all tr.more { display:table-row; }
 <div class="safety"><div><b>⚠ Satellites can't measure ice thickness.</b> "Dark" can be open water <i>or</i> new
 black ice — from space they look the same. MN DNR recommends at least 4" of new clear ice for skating
 (double that for white ice). Nothing here means a lake is safe: always check thickness yourself as you go.</div></div>
+<nav class="tabs"><a href="./" class="on">NE Minnesota</a><a href="sawyer.html">Sawyer Co., Wisconsin</a></nav>
 <main>
 <h1>After the snow: which lakes are next to freeze bare?</h1>
 <p class="lede">Snow sticks to lakes that are already frozen, and melts into lakes that are still open. So after the
@@ -853,7 +858,7 @@ ice thick enough to skate. Tap a row for details.</p>
 Satellite: Sentinel-2 (European Space Agency, via Copernicus Data Space Ecosystem), photos dated on each image. Contains modified Copernicus Sentinel data 2026.
 Snow depth: NOAA NOHRSC snow analysis, 2026-12-20. Freeze estimate: temperatures from NOAA weather stations, forecast from Open-Meteo,
 lake depths from MN DNR LakeFinder. Lake outlines: MN DNR. Map © OpenStreetMap contributors.<br>
-Updated Dec 20, 2026 9:17 AM. A hobby project for local skaters — not an official ice report. Not affiliated with MN DNR, NOAA or ESA.
+Updated Dec 20, 2026 10:00 AM. A hobby project for local skaters — not an official ice report. Not affiliated with MN DNR, NOAA or ESA.
 No guarantee that any information here is correct or current. Ice conditions change fast: use at your own risk.
 </footer>
 </main>
