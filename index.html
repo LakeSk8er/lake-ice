@@ -3,12 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where's the bare ice? NE Minnesota lakes</title>
 <meta property="og:title" content="Where's the bare ice? NE MN lakes after the snow">
-<meta property="og:description" content="62 deeper lakes still dark after the Dec 12 snow: next in line to freeze bare.">
+<meta property="og:description" content="3 deeper lakes still dark after the Dec 12 snow: next in line to freeze bare.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lakesk8er.github.io/lake-ice/">
-<meta property="og:image" content="https://lakesk8er.github.io/lake-ice/follow/preview_2026-12-14.jpg">
+<meta property="og:image" content="https://lakesk8er.github.io/lake-ice/follow/preview_2026-12-21.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Satellite view of NE Minnesota lakes on Dec 14: snowy land, dark open lakes">
+<meta property="og:image:alt" content="Satellite view of NE Minnesota lakes on Dec 21: snowy land, dark open lakes">
 <meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="follow/lakes.js"></script>
@@ -126,22 +126,22 @@ black ice — from space they look the same. MN DNR recommends at least 4" of ne
 <p class="lede">Snow sticks to lakes that are already frozen, and melts into lakes that are still open. So after the
 Dec 12 snow, the lakes that <b>stayed dark</b> are the ones that should freeze <b>without snow on top</b> —
 the next places to look for bare ice.</p>
-<p class="small">Based on the clear satellite pass of Dec 14 (173 of 360 lakes visible through the clouds).</p>
+<p class="small">Based on the clear satellite pass of Dec 21 (26 of 360 lakes visible through the clouds).</p>
 
 <div class="stats">
-  <div class="stat"><b>73</b><span class="dot" style="background:var(--snow)"></span>went white —
-     snow stuck, so they were already frozen (typically 30 ft deep)</div>
-  <div class="stat dk"><b>62</b><span class="dot" style="background:var(--dark)"></span>stayed dark —
-     still open, next in line (typically 89 ft deep)</div>
+  <div class="stat"><b>23</b><span class="dot" style="background:var(--snow)"></span>went white —
+     snow stuck, so they were already frozen (typically 54 ft deep)</div>
+  <div class="stat dk"><b>3</b><span class="dot" style="background:var(--dark)"></span>stayed dark —
+     still open, next in line (typically 195 ft deep)</div>
 </div>
 
 <h2>Slide to see the change</h2>
 <p class="small">Left: best clear views before the snow (Nov 10–Dec 11).
-Right: Dec 14. The whole NE Minnesota study area, Duluth (bottom) to the Canadian border.</p>
+Right: Dec 21. The whole NE Minnesota study area, Duluth (bottom) to the Canadian border.</p>
 <div class="zc" id="zc">
-  <div class="pane"><img src="follow/overview_before_2026-11-10_2026-12-11_w3296.png" data-src="follow/overview_before_2026-11-10_2026-12-11_w3296_zoom.jpg" alt="Before snow" draggable="false"></div>
-  <div class="pane top"><img src="follow/overview_after_2026-12-14_w3296.png" data-src="follow/overview_after_2026-12-14_w3296_zoom.jpg" alt="Dec 14" draggable="false"></div>
-  <span class="tag l">Before snow</span><span class="tag r">Dec 14</span>
+  <div class="pane"><img src="follow/overview_before_2026-11-10_2026-12-11_w4362.png" data-src="follow/overview_before_2026-11-10_2026-12-11_w4362_zoom.jpg" alt="Before snow" draggable="false"></div>
+  <div class="pane top"><img src="follow/overview_after_2026-12-21_w4362.png" data-src="follow/overview_after_2026-12-21_w4362_zoom.jpg" alt="Dec 21" draggable="false"></div>
+  <span class="tag l">Before snow</span><span class="tag r">Dec 21</span>
   <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
   <div class="bar"></div>
   <div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button
@@ -167,12 +167,12 @@ covers how much lakes have varied in past winters, and the second week is less c
 cover</b>; ice thick enough to skate takes longer.</li>
 <li><b>Snow test, kept separate.</b> After a snowfall, the Sentinel-2 satellite shows which lakes went white (already
 frozen, snow stuck) and which stayed dark (still open, so they should freeze bare). Snow is never used to predict freeze-up.</li>
-<li><b>Check.</b> For the Dec 12 snow, the temperature model and the Dec 14 satellite pass agreed on <b>92 of 114 lakes (81%)</b>. Misses: 18 lakes had frozen earlier than the model expected, 4 later. When the satellite clearly sees a lake white, we go with the satellite.</li>
+<li><b>Check.</b> For the Dec 12 snow, the temperature model and the Dec 21 satellite pass agreed on <b>6 of 25 lakes (24%)</b>. Misses: 19 lakes had frozen earlier than the model expected, 0 later. When the satellite clearly sees a lake white, we go with the satellite.</li>
 </ol>
 </section>
 
 <h2>Lake by lake</h2>
-<div class="toggle"><button id="bBefore">Before snow</button><button id="bAfter" class="on">Dec 14</button></div>
+<div class="toggle"><button id="bBefore">Before snow</button><button id="bAfter" class="on">Dec 21</button></div>
 <div id="map"></div>
 <p class="legend"><span class="dot" style="background:var(--dark)"></span>dark (open water or new black ice)
  &nbsp;<span class="dot" style="background:var(--snow)"></span>white (snow or white ice)
@@ -187,138 +187,36 @@ temperatures and lake depth). Slide each photo to compare.</p>
 <p class="small"><b>⚠ Brand-new ice is paper-thin.</b> "May have just frozen" means a first skin of ice, not ice you can stand on: it usually takes a week or more of hard cold to reach 4". Check thickness yourself before every step.</p>
 <div class="cards"><article class="card queue">
   <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69011500_2026-11-26.png" alt="Nov 26">
-  <img class="top" src="follow/69011500_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <img src="follow/38022600_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/38022600_2026-12-21.png" alt="Dec 21">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 21</span>
   <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
   <div class="bar"></div>
 </div>
   <div class="meta">
-    <h3>Bear Island Lake</h3>
-    <p class="sub">St. Louis Co. · 2,362 acres · 62 ft deep</p>
-    <p><b>80%</b> still dark on Dec 14</p>
+    <h3>Kekekabic Lake</h3>
+    <p class="sub">Lake Co. · 1,688 acres · 195 ft deep</p>
+    <p><b>97%</b> still dark on Dec 21</p>
     <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on</b></p>
-    <p class="small">Snow on the ground nearby: 2.0" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69011500">Deep dive ›</button>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 22)</p>
+    <button class="dd" data-id="38022600">Deep dive ›</button>
   </div>
 </article>
 <article class="card queue">
   <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/38052600_2026-11-26.png" alt="Nov 26">
-  <img class="top" src="follow/38052600_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <img src="follow/16009300_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/16009300_2026-12-21.png" alt="Dec 21">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 21</span>
   <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
   <div class="bar"></div>
 </div>
   <div class="meta">
-    <h3>Parent Lake</h3>
-    <p class="sub">Lake Co. · 451 acres · 50 ft deep</p>
-    <p><b>94%</b> still dark on Dec 14</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on</b></p>
-    <p class="small">Snow on the ground nearby: 2.0" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="38052600">Deep dive ›</button>
-  </div>
-</article>
-<article class="card queue">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/38033000_2026-11-16.png" alt="Nov 16">
-  <img class="top" src="follow/38033000_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Alice Lake</h3>
-    <p class="sub">Lake Co. · 1,469 acres · 53 ft deep</p>
-    <p><b>63%</b> still dark on Dec 14</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on</b></p>
-    <p class="small">Snow on the ground nearby: 1.6" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="38033000">Deep dive ›</button>
-  </div>
-</article>
-<article class="card queue">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69069000_2026-11-14.png" alt="Nov 14">
-  <img class="top" src="follow/69069000_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 14</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Winchester Lake</h3>
-    <p class="sub">St. Louis Co. · 319 acres · 50 ft deep</p>
-    <p><b>84%</b> still dark on Dec 14</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on; 1.2&quot; more snow since Dec 14 may be on it</b></p>
-    <p class="small">Snow on the ground nearby: 2.0" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69069000">Deep dive ›</button>
-  </div>
-</article>
-<article class="card queue">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69060800_2026-11-26.png" alt="Nov 26">
-  <img class="top" src="follow/69060800_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Little Vermilion Lake</h3>
-    <p class="sub">St. Louis Co. · 559 acres · 52 ft deep</p>
-    <p><b>67%</b> still dark on Dec 14</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on</b></p>
-    <p class="small">Snow on the ground nearby: 0.4" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69060800">Deep dive ›</button>
-  </div>
-</article>
-<article class="card queue">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69012100_2026-11-26.png" alt="Nov 26">
-  <img class="top" src="follow/69012100_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Iron Lake</h3>
-    <p class="sub">St. Louis Co. · 1,531 acres · 64 ft deep</p>
-    <p><b>74%</b> still dark on Dec 14</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on</b></p>
-    <p class="small">Snow on the ground nearby: 1.6" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69012100">Deep dive ›</button>
-  </div>
-</article>
-<article class="card queue">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/38064400_2026-11-26.png" alt="Nov 26">
-  <img class="top" src="follow/38064400_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Moose Lake</h3>
-    <p class="sub">Lake Co. · 1,300 acres · 65 ft deep</p>
-    <p><b>92%</b> still dark on Dec 14</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on; 1.2&quot; more snow since Dec 14 may be on it</b></p>
-    <p class="small">Snow on the ground nearby: 2.4" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="38064400">Deep dive ›</button>
-  </div>
-</article>
-<article class="card queue">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69074400_2026-11-14.png" alt="Nov 14">
-  <img class="top" src="follow/69074400_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 14</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Elbow Lake</h3>
-    <p class="sub">St. Louis Co. · 1,695 acres · 60 ft deep</p>
-    <p><b>70%</b> still dark on Dec 14</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on; 1.2&quot; more snow since Dec 14 may be on it</b></p>
-    <p class="small">Snow on the ground nearby: 2.0" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69074400">Deep dive ›</button>
+    <h3>Mountain Lake</h3>
+    <p class="sub">Cook Co. · 847 acres · 210 ft deep</p>
+    <p><b>93%</b> still dark on Dec 21</p>
+    <p>Freeze forecast: <b>around Jan 5 (range: Dec 26 to after Jan 6)</b></p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 22)</p>
+    <button class="dd" data-id="16009300">Deep dive ›</button>
   </div>
 </article></div>
 
@@ -326,539 +224,121 @@ temperatures and lake depth). Slide each photo to compare.</p>
 <p class="small">Some bays froze before the snow; other parts were still open. The dark parts may freeze bare.</p>
 <div class="cards"><article class="card partial">
   <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/38064500_2026-11-26.png" alt="Nov 26">
-  <img class="top" src="follow/38064500_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <img src="follow/16013900_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/16013900_2026-12-21.png" alt="Dec 21">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 21</span>
   <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
   <div class="bar"></div>
 </div>
   <div class="meta">
-    <h3>Basswood Lake</h3>
-    <p class="sub">Lake Co. · 14,070 acres · 111 ft deep</p>
-    <p><b>71%</b> dark · <b>15%</b> white</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on; 1.6&quot; more snow since Dec 14 may be on it</b></p>
-    <p class="small">Snow on the ground nearby: 2.8" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="38064500">Deep dive ›</button>
+    <h3>Clearwater Lake</h3>
+    <p class="sub">Cook Co. · 1,344 acres · 130 ft deep</p>
+    <p><b>39%</b> dark · <b>54%</b> white</p>
+    <p>Freeze forecast: <b>around Dec 27 (range: now to Jan 4)</b></p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 22)</p>
+    <button class="dd" data-id="16013900">Deep dive ›</button>
   </div>
 </article>
 <article class="card partial">
   <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69037802_2026-11-14.png" alt="Nov 14">
-  <img class="top" src="follow/69037802_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 14</span><span class="tag r">Dec 14</span>
+  <img src="follow/16008600_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/16008600_2026-12-21.png" alt="Dec 21">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 21</span>
   <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
   <div class="bar"></div>
 </div>
   <div class="meta">
-    <h3>West Vermilion Lake</h3>
-    <p class="sub">St. Louis Co. · 11,368 acres · 76 ft deep</p>
-    <p><b>64%</b> dark · <b>17%</b> white</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on; 1.2&quot; more snow since Dec 14 may be on it</b></p>
-    <p class="small">Snow on the ground nearby: 2.0" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69037802">Deep dive ›</button>
-  </div>
-</article>
-<article class="card partial">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69006900_2026-11-26.png" alt="Nov 26">
-  <img class="top" src="follow/69006900_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Shagawa Lake</h3>
-    <p class="sub">St. Louis Co. · 2,344 acres · 48 ft deep</p>
-    <p><b>29%</b> dark · <b>36%</b> white</p>
-    
-    <p class="small">Snow on the ground nearby: 2.4" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69006900">Deep dive ›</button>
-  </div>
-</article>
-<article class="card partial">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69069100_2026-11-14.png" alt="Nov 14">
-  <img class="top" src="follow/69069100_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 14</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Johnson Lake</h3>
-    <p class="sub">St. Louis Co. · 1,736 acres · 88 ft deep</p>
-    <p><b>70%</b> dark · <b>15%</b> white</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on</b></p>
-    <p class="small">Snow on the ground nearby: 0.4" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69069100">Deep dive ›</button>
-  </div>
-</article>
-<article class="card partial">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/16080900_2026-11-16.png" alt="Nov 16">
-  <img class="top" src="follow/16080900_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Little Saganaga Lake</h3>
-    <p class="sub">Cook Co. · 1,627 acres · 150 ft deep</p>
-    <p><b>68%</b> dark · <b>27%</b> white</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on</b></p>
-    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="16080900">Deep dive ›</button>
+    <h3>West Pike Lake</h3>
+    <p class="sub">Cook Co. · 788 acres · 120 ft deep</p>
+    <p><b>53%</b> dark · <b>20%</b> white</p>
+    <p>Freeze forecast: <b>around Dec 29 (range: Dec 24 to after Jan 6)</b></p>
+    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 22)</p>
+    <button class="dd" data-id="16008600">Deep dive ›</button>
   </div>
 </article></div>
 
 <h2>Freeze queue</h2>
-<p class="small">Lakes the temperature model says are close to freezing or in the queue (73 lakes), closest
-to freezing first. The last column checks the model against the Dec 14 satellite pass: "still dark" fits,
+<p class="small">Lakes the temperature model says are close to freezing or in the queue (13 lakes), closest
+to freezing first. The last column checks the model against the Dec 21 satellite pass: "still dark" fits,
 "not seen" means clouds. Dates are for the first thin ice cover, <b>not</b> for
 ice thick enough to skate. Tap a row for details.</p>
 <p class="small"><b>⚠ Brand-new ice is paper-thin.</b> "May have just frozen" means a first skin of ice, not ice you can stand on: it usually takes a week or more of hard cold to reach 4". Check thickness yourself before every step.</p>
-<table class="fq" id="fq"><thead><tr><th>Lake</th><th>Cold so far, and freeze forecast</th><th>Satellite Dec 14</th></tr></thead>
-<tbody><tr data-id="38061900">
-  <td><b>Newfound Lake</b><br><span class="small">Lake Co. · 45 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">189% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69006600">
-  <td><b>Little Long Lake</b><br><span class="small">St. Louis Co. · 45 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">189% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69032500">
-  <td><b>Cummings Lake</b><br><span class="small">St. Louis Co. · 41 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">189% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69011500">
-  <td><b>Bear Island Lake</b><br><span class="small">St. Louis Co. · 62 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">185% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69079600">
-  <td><b>Leander Lake</b><br><span class="small">St. Louis Co. · 45 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">179% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38052600">
-  <td><b>Parent Lake</b><br><span class="small">Lake Co. · 50 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">178% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38033000">
-  <td><b>Alice Lake</b><br><span class="small">Lake Co. · 53 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">173% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69069000">
-  <td><b>Winchester Lake</b><br><span class="small">St. Louis Co. · 50 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">169% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69060800">
-  <td><b>Little Vermilion Lake</b><br><span class="small">St. Louis Co. · 52 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">165% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69012100">
-  <td><b>Iron Lake</b><br><span class="small">St. Louis Co. · 64 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">158% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38064400">
-  <td><b>Moose Lake</b><br><span class="small">Lake Co. · 65 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">156% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69074400">
-  <td><b>Elbow Lake</b><br><span class="small">St. Louis Co. · 60 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">154% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69037800">
-  <td><b>Vermilion Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">150% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69084800">
-  <td><b>Prairie Lake</b><br><span class="small">St. Louis Co. · 47 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">149% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69093901">
-  <td><b>Sturgeon Lake</b><br><span class="small">St. Louis Co. · 79.8 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">146% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69037801" class="more">
-  <td><b>East Vermilion Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">138% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69037802" class="more">
-  <td><b>West Vermilion Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">138% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69047000" class="more">
-  <td><b>Loon Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">138% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69066000" class="more">
-  <td><b>Ely Lake</b><br><span class="small">St. Louis Co. · 70 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">136% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69068400" class="more">
-  <td><b>Mukooda Lake</b><br><span class="small">St. Louis Co. · 78 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">136% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69061600" class="more">
-  <td><b>Crane Lake</b><br><span class="small">St. Louis Co. · 80 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">135% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69038300" class="more">
-  <td><b>Lynx Lake</b><br><span class="small">St. Louis Co. · 85 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">132% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38020600" class="more">
-  <td><b>Hanson Lake</b><br><span class="small">Lake Co. · 100 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">131% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69069100" class="more">
-  <td><b>Johnson Lake</b><br><span class="small">St. Louis Co. · 88 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">130% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="09005700" class="more">
-  <td><b>Eagle Lake</b><br><span class="small">Carlton Co. · 35 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">129% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38037200" class="more">
-  <td><b>Fraser Lake</b><br><span class="small">Lake Co. · 105 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">128% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38020700" class="more">
-  <td><b>Ester Lake</b><br><span class="small">Lake Co. · 110 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">127% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38022700" class="more">
-  <td><b>Amoeber Lake</b><br><span class="small">Lake Co. · 110 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">127% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38035100" class="more">
-  <td><b>Thomas Lake</b><br><span class="small">Lake Co. · 110 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">126% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38064500" class="more">
-  <td><b>Basswood Lake</b><br><span class="small">Lake Co. · 111 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">125% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38021100" class="more">
-  <td><b>Ottertrack Lake</b><br><span class="small">Lake Co. · 116 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">124% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69049800" class="more">
-  <td><b>Trout Lake</b><br><span class="small">St. Louis Co. · 98 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">124% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="16075700" class="more">
-  <td><b>Peter Lake</b><br><span class="small">Cook Co. · 120 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">123% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38040000" class="more">
-  <td><b>Ima Lake</b><br><span class="small">Lake Co. · 116 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">123% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="16076800" class="more">
-  <td><b>Jasper Lake</b><br><span class="small">Cook Co. · 125 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">121% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="16080900" class="more">
-  <td><b>Little Saganaga Lake</b><br><span class="small">Cook Co. · 150 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">113% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38052900" class="more">
-  <td><b>Snowbank Lake</b><br><span class="small">Lake Co. · 150 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">112% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69033000" class="more">
-  <td><b>Oyster Lake</b><br><span class="small">St. Louis Co. · 130 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">112% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69129101" class="more">
-  <td><b>Duluth/Superior Harbor Lake</b><br><span class="small">St. Louis Co. · 55 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">112% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69028501" class="more">
-  <td><b>Eagles Nest #1 Lake</b><br><span class="small">St. Louis Co. · 76 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">110% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38081700" class="more">
-  <td><b>Crooked Lake</b><br><span class="small">Lake Co. · 165 ft</span></td>
+<table class="fq" id="fq"><thead><tr><th>Lake</th><th>Cold so far, and freeze forecast</th><th>Satellite Dec 21</th></tr></thead>
+<tbody><tr data-id="38022600">
+  <td><b>Kekekabic Lake</b><br><span class="small">Lake Co. · 195 ft</span></td>
   <td><div class="meter"><span style="width:100%"></span></div>
       <span class="small">109% of the cold it needs</span><br>may have just frozen (still too thin)</td>
   <td class="chk ok">still dark</td></tr>
-<tr data-id="38040400" class="more">
-  <td><b>Knife Lake</b><br><span class="small">Lake Co. · 179 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">107% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38022900" class="more">
-  <td><b>Little Knife Lake</b><br><span class="small">Lake Co. · 184 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">106% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="38022600" class="more">
-  <td><b>Kekekabic Lake</b><br><span class="small">Lake Co. · 195 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">103% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="16062900" class="more">
-  <td><b>Seagull Lake</b><br><span class="small">Cook Co. · 145 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">102% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="16081100" class="more">
-  <td><b>Gabimichigami Lake</b><br><span class="small">Cook Co. · 209 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">102% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69049000" class="more">
-  <td><b>Pike Lake</b><br><span class="small">St. Louis Co. · 60 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">102% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="09003800" class="more">
-  <td><b>Hanging Horn Lake</b><br><span class="small">Carlton Co. · 80 ft</span></td>
-  <td><div class="meter"><span style="width:99%"></span></div>
-      <span class="small">99% of the cold it needs</span><br>any day now (likely by about Dec 27)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="16001900" class="more">
-  <td><b>Tom Lake</b><br><span class="small">Cook Co. · 35 ft</span></td>
-  <td><div class="meter"><span style="width:96%"></span></div>
-      <span class="small">96% of the cold it needs</span><br>any day now (likely by about Dec 26)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16063300" class="more">
+<tr data-id="16063300">
   <td><b>Saganaga (1-8) (MN) Lake</b><br><span class="small">Cook Co. · 280 ft</span></td>
-  <td><div class="meter"><span style="width:94%"></span></div>
-      <span class="small">94% of the cold it needs</span><br>around Dec 23 (range: now to Dec 29)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="16002900" class="more">
-  <td><b>Devilfish Lake</b><br><span class="small">Cook Co. · 40 ft</span></td>
-  <td><div class="meter"><span style="width:89%"></span></div>
-      <span class="small">89% of the cold it needs</span><br>around Dec 24 (range: now to Dec 27)</td>
+  <td><div class="meter"><span style="width:99%"></span></div>
+      <span class="small">99% of the cold it needs</span><br>around Dec 23 (range: now to Dec 29)</td>
   <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16004200" class="more">
-  <td><b>East Pike Lake</b><br><span class="small">Cook Co. · 40 ft</span></td>
-  <td><div class="meter"><span style="width:89%"></span></div>
-      <span class="small">89% of the cold it needs</span><br>around Dec 24 (range: now to Dec 27)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="69037200" class="more">
+<tr data-id="69037200">
   <td><b>Island Lake (Reservoir)</b><br><span class="small">St. Louis Co. · 94 ft</span></td>
-  <td><div class="meter"><span style="width:88%"></span></div>
-      <span class="small">88% of the cold it needs</span><br>around Dec 24 (range: now to Dec 29)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69037201" class="more">
+  <td><div class="meter"><span style="width:92%"></span></div>
+      <span class="small">92% of the cold it needs</span><br>around Dec 24 (range: now to Dec 29)</td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69037201">
   <td><b>Island Lake Rsvr(W.Basin)</b><br><span class="small">St. Louis Co. · 94 ft</span></td>
-  <td><div class="meter"><span style="width:88%"></span></div>
-      <span class="small">88% of the cold it needs</span><br>around Dec 24 (range: now to Dec 29)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69037202" class="more">
+  <td><div class="meter"><span style="width:92%"></span></div>
+      <span class="small">92% of the cold it needs</span><br>around Dec 24 (range: now to Dec 29)</td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="69037202">
   <td><b>Island Lake Rsvr(E.Basin)</b><br><span class="small">St. Louis Co. · 94 ft</span></td>
-  <td><div class="meter"><span style="width:88%"></span></div>
-      <span class="small">88% of the cold it needs</span><br>around Dec 24 (range: now to Dec 29)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="16025200" class="more">
+  <td><div class="meter"><span style="width:92%"></span></div>
+      <span class="small">92% of the cold it needs</span><br>around Dec 24 (range: now to Dec 29)</td>
+  <td class="chk ">not seen (clouds)</td></tr>
+<tr data-id="16025200">
   <td><b>Pike Lake</b><br><span class="small">Cook Co. · 45 ft</span></td>
-  <td><div class="meter"><span style="width:84%"></span></div>
-      <span class="small">84% of the cold it needs</span><br>around Dec 24 (range: now to Dec 28)</td>
+  <td><div class="meter"><span style="width:88%"></span></div>
+      <span class="small">88% of the cold it needs</span><br>around Dec 24 (range: now to Dec 28)</td>
   <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="69056500" class="more">
+<tr data-id="69056500">
   <td><b>Esquagama Lake</b><br><span class="small">St. Louis Co. · 90 ft</span></td>
-  <td><div class="meter"><span style="width:83%"></span></div>
-      <span class="small">83% of the cold it needs</span><br>around Dec 24 (range: now to Dec 30)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="16002700" class="more">
-  <td><b>McFarland Lake</b><br><span class="small">Cook Co. · 49 ft</span></td>
-  <td><div class="meter"><span style="width:79%"></span></div>
-      <span class="small">79% of the cold it needs</span><br>around Dec 25 (range: now to Dec 28)</td>
+  <td><div class="meter"><span style="width:87%"></span></div>
+      <span class="small">87% of the cold it needs</span><br>around Dec 25 (range: now to Jan 1)</td>
   <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16003900" class="more">
-  <td><b>Stump Lake</b><br><span class="small">Cook Co. · 54 ft</span></td>
-  <td><div class="meter"><span style="width:75%"></span></div>
-      <span class="small">75% of the cold it needs</span><br>around Dec 25 (range: now to Dec 29)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16014100" class="more">
-  <td><b>Caribou Lake</b><br><span class="small">Cook Co. · 65 ft</span></td>
-  <td><div class="meter"><span style="width:68%"></span></div>
-      <span class="small">68% of the cold it needs</span><br>around Dec 26 (range: now to Dec 30)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16014600" class="more">
-  <td><b>East Bearskin Lake</b><br><span class="small">Cook Co. · 66 ft</span></td>
-  <td><div class="meter"><span style="width:68%"></span></div>
-      <span class="small">68% of the cold it needs</span><br>around Dec 26 (range: now to Dec 30)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16013900" class="more">
+<tr data-id="16013900">
   <td><b>Clearwater Lake</b><br><span class="small">Cook Co. · 130 ft</span></td>
-  <td><div class="meter"><span style="width:66%"></span></div>
-      <span class="small">66% of the cold it needs</span><br>around Dec 26 (range: now to Dec 30)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16011400" class="more">
-  <td><b>Alder Lake</b><br><span class="small">Cook Co. · 72 ft</span></td>
-  <td><div class="meter"><span style="width:65%"></span></div>
-      <span class="small">65% of the cold it needs</span><br>around Dec 27 (range: now to Dec 31)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16014700" class="more">
-  <td><b>Flour Lake</b><br><span class="small">Cook Co. · 75 ft</span></td>
-  <td><div class="meter"><span style="width:64%"></span></div>
-      <span class="small">64% of the cold it needs</span><br>around Dec 27 (range: now to Dec 31)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16004900" class="more">
-  <td><b>Trout Lake</b><br><span class="small">Cook Co. · 77 ft</span></td>
-  <td><div class="meter"><span style="width:63%"></span></div>
-      <span class="small">63% of the cold it needs</span><br>around Dec 27 (range: now to after Jan 5)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16009000" class="more">
-  <td><b>Crystal Lake</b><br><span class="small">Cook Co. · 80 ft</span></td>
-  <td><div class="meter"><span style="width:62%"></span></div>
-      <span class="small">62% of the cold it needs</span><br>around Dec 27 (range: now to after Jan 5)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="69011800" class="more">
+  <td><div class="meter"><span style="width:69%"></span></div>
+      <span class="small">69% of the cold it needs</span><br>around Dec 27 (range: now to Jan 4)</td>
+  <td class="chk miss">already white</td></tr>
+<tr data-id="69011800">
   <td><b>Burntside Lake</b><br><span class="small">St. Louis Co. · 126 ft</span></td>
-  <td><div class="meter"><span style="width:59%"></span></div>
-      <span class="small">59% of the cold it needs</span><br>probably after Jan 5 (earliest: Dec 24)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="16026700" class="more">
-  <td><b>Vernon Lake</b><br><span class="small">Cook Co. · 101 ft</span></td>
-  <td><div class="meter"><span style="width:58%"></span></div>
-      <span class="small">58% of the cold it needs</span><br>around Dec 28 (range: Dec 23 to after Jan 5)</td>
+  <td><div class="meter"><span style="width:62%"></span></div>
+      <span class="small">62% of the cold it needs</span><br>around Jan 3 (range: Dec 24 to after Jan 6)</td>
   <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16007700" class="more">
-  <td><b>Greenwood Lake</b><br><span class="small">Cook Co. · 112 ft</span></td>
-  <td><div class="meter"><span style="width:55%"></span></div>
-      <span class="small">55% of the cold it needs</span><br>around Dec 28 (range: Dec 24 to after Jan 5)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16004100" class="more">
+<tr data-id="16004100">
   <td><b>Pine Lake</b><br><span class="small">Cook Co. · 113 ft</span></td>
-  <td><div class="meter"><span style="width:54%"></span></div>
-      <span class="small">54% of the cold it needs</span><br>around Dec 28 (range: Dec 24 to after Jan 5)</td>
+  <td><div class="meter"><span style="width:57%"></span></div>
+      <span class="small">57% of the cold it needs</span><br>around Dec 29 (range: Dec 24 to after Jan 6)</td>
   <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16004300" class="more">
+<tr data-id="16004300">
   <td><b>Moose Lake</b><br><span class="small">Cook Co. · 113 ft</span></td>
-  <td><div class="meter"><span style="width:54%"></span></div>
-      <span class="small">54% of the cold it needs</span><br>around Dec 28 (range: Dec 24 to after Jan 5)</td>
+  <td><div class="meter"><span style="width:57%"></span></div>
+      <span class="small">57% of the cold it needs</span><br>around Dec 29 (range: Dec 24 to after Jan 6)</td>
   <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16008600" class="more">
+<tr data-id="16008600">
   <td><b>West Pike Lake</b><br><span class="small">Cook Co. · 120 ft</span></td>
-  <td><div class="meter"><span style="width:53%"></span></div>
-      <span class="small">53% of the cold it needs</span><br>around Dec 29 (range: Dec 24 to after Jan 5)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
-<tr data-id="16009300" class="more">
+  <td><div class="meter"><span style="width:55%"></span></div>
+      <span class="small">55% of the cold it needs</span><br>around Dec 29 (range: Dec 24 to after Jan 6)</td>
+  <td class="chk ok">still dark</td></tr>
+<tr data-id="16009300">
   <td><b>Mountain Lake</b><br><span class="small">Cook Co. · 210 ft</span></td>
-  <td><div class="meter"><span style="width:44%"></span></div>
-      <span class="small">44% of the cold it needs</span><br>around Dec 31 (range: Dec 26 to after Jan 5)</td>
-  <td class="chk ">not seen (clouds)</td></tr></tbody></table>
-<button id="fqMore" class="more-btn">Show all 73 lakes in the queue</button>
+  <td><div class="meter"><span style="width:46%"></span></div>
+      <span class="small">46% of the cold it needs</span><br>around Jan 5 (range: Dec 26 to after Jan 6)</td>
+  <td class="chk ok">still dark</td></tr></tbody></table>
 
-<details><summary>Recently snowed over (73 lakes) — e.g. the Pequaywan lakes</summary>
-<div class="cards"><article class="card gone">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69012800_2026-11-16.png" alt="Nov 16">
-  <img class="top" src="follow/69012800_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Briar Lake</h3>
-    <p class="sub">St. Louis Co. · 79 acres · 21 ft deep</p>
-    <p><b>100%</b> white on Dec 14</p>
-    
-    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69012800">Deep dive ›</button>
-  </div>
-</article>
-<article class="card gone">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69012900_2026-11-16.png" alt="Nov 16">
-  <img class="top" src="follow/69012900_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Spring Lake</h3>
-    <p class="sub">St. Louis Co. · 98 acres · 25 ft deep</p>
-    <p><b>100%</b> white on Dec 14</p>
-    
-    <p class="small">Snow on the ground nearby: 1.2" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69012900">Deep dive ›</button>
-  </div>
-</article>
-<article class="card gone">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/69000800_2026-11-16.png" alt="Nov 16">
-  <img class="top" src="follow/69000800_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>King Lake</h3>
-    <p class="sub">St. Louis Co. · 317 acres · 8 ft deep</p>
-    <p><b>86%</b> white on Dec 14</p>
-    
-    <p class="small">Snow on the ground nearby: 1.6" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="69000800">Deep dive ›</button>
-  </div>
-</article>
-<article class="card gone">
-  <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/38040600_2026-12-09.png" alt="Dec 9">
-  <img class="top" src="follow/38040600_2026-12-14.png" alt="Dec 14">
-  <span class="tag l">Dec 9</span><span class="tag r">Dec 14</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-  <div class="bar"></div>
-</div>
-  <div class="meta">
-    <h3>Lax Lake</h3>
-    <p class="sub">Lake Co. · 295 acres · 35 ft deep</p>
-    <p><b>90%</b> white on Dec 14</p>
-    
-    <p class="small">Snow on the ground nearby: 0.4" (NOAA, Dec 21)</p>
-    <button class="dd" data-id="38040600">Deep dive ›</button>
-  </div>
-</article></div></details>
+
+<details><summary>Recently snowed over (23 lakes) — e.g. the Pequaywan lakes</summary>
+<div class="cards"></div></details>
 
 <footer>
 Satellite: Sentinel-2 (European Space Agency, via Copernicus Data Space Ecosystem), photos dated on each image. Contains modified Copernicus Sentinel data 2026.
-Snow depth: NOAA NOHRSC snow analysis, 2026-12-21. Freeze estimate: temperatures from NOAA weather stations, forecast from Open-Meteo,
+Snow depth: NOAA NOHRSC snow analysis, 2026-12-22. Freeze estimate: temperatures from NOAA weather stations, forecast from Open-Meteo,
 lake depths from MN DNR LakeFinder. Lake outlines: MN DNR. Map © OpenStreetMap contributors.<br>
-Updated Dec 21, 2026 8:05 AM. A hobby project for local skaters — not an official ice report. Not affiliated with MN DNR, NOAA or ESA.
+Updated Dec 22, 2026 8:09 AM. A hobby project for local skaters — not an official ice report. Not affiliated with MN DNR, NOAA or ESA.
 No guarantee that any information here is correct or current. Ice conditions change fast: use at your own risk.
 </footer>
 </main>
