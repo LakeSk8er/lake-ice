@@ -3,12 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where's the bare ice? NE Minnesota lakes</title>
 <meta property="og:title" content="Where's the bare ice? NE MN lakes after the snow">
-<meta property="og:description" content="3 deeper lakes still dark after the Dec 12 snow: next in line to freeze bare.">
+<meta property="og:description" content="7 lakes were dark at their last clear satellite look and not yet due to freeze: next in line to freeze bare.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lakesk8er.github.io/lake-ice/">
-<meta property="og:image" content="https://lakesk8er.github.io/lake-ice/follow/preview_2026-12-21.jpg">
+<meta property="og:image" content="https://lakesk8er.github.io/lake-ice/follow/preview_2026-12-14.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Satellite view of NE Minnesota lakes on Dec 21: snowy land, dark open lakes">
+<meta property="og:image:alt" content="Satellite view of NE Minnesota lakes on Dec 14: snowy land, dark open lakes">
 <meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="follow/lakes.js"></script>
@@ -79,6 +79,14 @@ h3 { font-size:17px; margin:0; }
 .toggle button { flex:1; padding:9px; border-radius:8px; border:1px solid var(--line); background:#fff;
                  font:inherit; font-size:15px; cursor:pointer; }
 .toggle button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+.pick { display:flex; align-items:center; gap:8px; margin-top:8px; }
+.pick > span { width:38px; font-size:13px; color:var(--muted); flex:none; }
+.pick .toggle { flex:1; margin:0; }
+.pick button { padding:6px 4px; font-size:14px; line-height:1.2; }
+.pick button small { display:block; font-size:11px; opacity:.75; }
+#picks { margin-bottom:8px; }
+.zc.loading .pane { opacity:.55; }
+.fresh { background:#e9f1fb; border:1px solid #bcd3ee; border-radius:12px; padding:10px 14px; margin:14px 0; font-size:15px; }
 .legend { font-size:13px; color:var(--muted); margin-top:6px; }
 details { margin-top:10px; } summary { cursor:pointer; font-weight:600; }
 footer { margin-top:40px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; }
@@ -123,32 +131,39 @@ black ice — from space they look the same. MN DNR recommends at least 4" of ne
 <nav class="tabs"><a href="./" class="on">NE Minnesota</a><a href="sawyer.html">Sawyer Co., Wisconsin</a></nav>
 <main>
 <h1>After the snow: which lakes are next to freeze bare?</h1>
-<p class="lede">Snow sticks to lakes that are already frozen, and melts into lakes that are still open. So after the
-Dec 12 snow, the lakes that <b>stayed dark</b> are the ones that should freeze <b>without snow on top</b> —
-the next places to look for bare ice.</p>
-<p class="small">Based on the clear satellite pass of Dec 21 (26 of 360 lakes visible through the clouds).</p>
+<p class="lede">Snow sticks to lakes that are already frozen, and melts into lakes that are still open. So lakes that
+<b>stay dark</b> after a snowfall are the ones that should freeze <b>without snow on top</b> — the next places to look
+for bare ice.</p>
+<div class="fresh"><b>New snow: NOAA's snow map jumped from about 2.4" on
+Dec 23 to 7.1" on Dec 24</b> (middle lake of 360).
+No clear satellite view since then yet, so every picture below was taken before it. Lakes that had already frozen probably have snow on their ice now.
+Lakes that were still open are the ones that can still freeze bare.</div>
+<p class="small">Each lake uses its own latest clear satellite look since the Dec 12 snow: 197 of 360 lakes
+seen so far (lakes clear on each pass — Dec 14: 173, Dec 21: 26).</p>
 
 <div class="stats">
-  <div class="stat"><b>23</b><span class="dot" style="background:var(--snow)"></span>went white —
-     snow stuck, so they were already frozen (typically 54 ft deep)</div>
-  <div class="stat dk"><b>3</b><span class="dot" style="background:var(--dark)"></span>stayed dark —
-     still open, next in line (typically 195 ft deep)</div>
+  <div class="stat"><b>95</b><span class="dot" style="background:var(--snow)"></span>went white —
+     frozen, with snow on the ice (typically 31 ft deep)</div>
+  <div class="stat dk"><b>64</b><span class="dot" style="background:var(--dark)"></span>still dark at last look (typically 92 ft deep).
+     7 of them aren't due to freeze yet: next in line</div>
 </div>
 
-<h2>Slide to see the change</h2>
-<p class="small">Left: best clear views before the snow (Nov 10–Dec 11).
-Right: Dec 21. The whole NE Minnesota study area, Duluth (bottom) to the Canadian border.</p>
+<h2>Compare satellite passes</h2>
+<p class="small">Pick a picture for each side, then slide. "Before snow" combines the least cloudy views from
+Nov 10–Dec 11; the others are single days, clouds included.
+The whole NE Minnesota study area, Duluth (bottom) to the Canadian border.</p>
+<div id="picks"><div class="pick" role="group" aria-label="Left picture"><span>Left</span><div class="toggle"><button data-side="l" data-key="before" data-label="Before snow" data-src="follow/overview_before_2026-11-10_2026-12-11_w4362.png" data-zoom="follow/overview_before_2026-11-10_2026-12-11_w4362_zoom.jpg" aria-pressed="true" class="on">Before snow<small>Nov 10–Dec 11</small></button><button data-side="l" data-key="2026-12-14" data-label="Dec 14" data-src="follow/overview_after_2026-12-14_w4362.png" data-zoom="follow/overview_after_2026-12-14_w4362_zoom.jpg" aria-pressed="false">Dec 14<small>173 lakes clear</small></button><button data-side="l" data-key="2026-12-21" data-label="Dec 21" data-src="follow/overview_after_2026-12-21_w4362.png" data-zoom="follow/overview_after_2026-12-21_w4362_zoom.jpg" aria-pressed="false">Dec 21<small>26 lakes clear</small></button></div></div><div class="pick" role="group" aria-label="Right picture"><span>Right</span><div class="toggle"><button data-side="r" data-key="before" data-label="Before snow" data-src="follow/overview_before_2026-11-10_2026-12-11_w4362.png" data-zoom="follow/overview_before_2026-11-10_2026-12-11_w4362_zoom.jpg" aria-pressed="false">Before snow<small>Nov 10–Dec 11</small></button><button data-side="r" data-key="2026-12-14" data-label="Dec 14" data-src="follow/overview_after_2026-12-14_w4362.png" data-zoom="follow/overview_after_2026-12-14_w4362_zoom.jpg" aria-pressed="true" class="on">Dec 14<small>173 lakes clear</small></button><button data-side="r" data-key="2026-12-21" data-label="Dec 21" data-src="follow/overview_after_2026-12-21_w4362.png" data-zoom="follow/overview_after_2026-12-21_w4362_zoom.jpg" aria-pressed="false">Dec 21<small>26 lakes clear</small></button></div></div></div>
 <div class="zc" id="zc">
-  <div class="pane"><img src="follow/overview_before_2026-11-10_2026-12-11_w4362.png" data-src="follow/overview_before_2026-11-10_2026-12-11_w4362_zoom.jpg" alt="Before snow" draggable="false"></div>
-  <div class="pane top"><img src="follow/overview_after_2026-12-21_w4362.png" data-src="follow/overview_after_2026-12-21_w4362_zoom.jpg" alt="Dec 21" draggable="false"></div>
-  <span class="tag l">Before snow</span><span class="tag r">Dec 21</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="pane"><img src="follow/overview_before_2026-11-10_2026-12-11_w4362.png" alt="Satellite picture: Before snow" draggable="false"></div>
+  <div class="pane top"><img src="follow/overview_after_2026-12-14_w4362.png" alt="Satellite picture: Dec 14" draggable="false"></div>
+  <span class="tag l">Before snow</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the two pictures">
   <div class="bar"></div>
   <div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button
     data-z="reset" aria-label="Show the whole area">⤢</button></div>
 </div>
 <p class="small">Pinch, double-tap or use + and − to zoom. Once zoomed in, drag the picture to move around and drag the
-white handle to compare.</p>
+white handle to compare. Black = outside that day's satellite track.</p>
 
 <section class="how">
 <h2>How this works</h2>
@@ -167,17 +182,17 @@ covers how much lakes have varied in past winters, and the second week is less c
 cover</b>; ice thick enough to skate takes longer.</li>
 <li><b>Snow test, kept separate.</b> After a snowfall, the Sentinel-2 satellite shows which lakes went white (already
 frozen, snow stuck) and which stayed dark (still open, so they should freeze bare). Snow is never used to predict freeze-up.</li>
-<li><b>Check.</b> For the Dec 12 snow, the temperature model and the Dec 21 satellite pass agreed on <b>6 of 25 lakes (24%)</b>. Misses: 19 lakes had frozen earlier than the model expected, 0 later. When the satellite clearly sees a lake white, we go with the satellite.</li>
+<li><b>Check.</b> For the Dec 12 snow, the temperature model and the Dec 14 satellite pass agreed on <b>92 of 114 lakes (81%)</b>. Misses: 18 lakes had frozen earlier than the model expected, 4 later. When the satellite clearly sees a lake white, we go with the satellite.</li>
 </ol>
 </section>
 
 <h2>Lake by lake</h2>
-<div class="toggle"><button id="bBefore">Before snow</button><button id="bAfter" class="on">Dec 21</button></div>
+<div class="toggle" id="mapWhen"><button data-when="before">Before snow</button><button data-when="2026-12-14">Dec 14</button><button data-when="2026-12-21">Dec 21</button><button data-when="a" class="on">Latest look</button></div>
 <div id="map"></div>
 <p class="legend"><span class="dot" style="background:var(--dark)"></span>dark (open water or new black ice)
  &nbsp;<span class="dot" style="background:var(--snow)"></span>white (snow or white ice)
  &nbsp;<span class="dot" style="background:var(--gray)"></span>gray (unclear) &nbsp;
- <span class="dot" style="background:transparent;border-style:dashed"></span>clouds / not seen.</p>
+ <span class="dot" style="background:transparent;border-style:dashed"></span>clouds / not seen. "Latest look" = each lake's newest clear view since the Dec 12 snow.</p>
 <p class="small"><b>Tap any lake</b> on the map (or "Deep dive" on a card, or a row in the freeze queue) to see all its data:
 freeze prediction, history, satellite, snow and reports.</p>
 
@@ -187,19 +202,70 @@ temperatures and lake depth). Slide each photo to compare.</p>
 <p class="small"><b>⚠ Brand-new ice is paper-thin.</b> "May have just frozen" means a first skin of ice, not ice you can stand on: it usually takes a week or more of hard cold to reach 4". Check thickness yourself before every step.</p>
 <div class="cards"><article class="card queue">
   <div class="cmp" style="aspect-ratio:auto">
-  <img src="follow/38022600_2026-11-16.png" alt="Nov 16">
-  <img class="top" src="follow/38022600_2026-12-21.png" alt="Dec 21">
-  <span class="tag l">Nov 16</span><span class="tag r">Dec 21</span>
+  <img src="follow/69037200_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/69037200_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
   <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
   <div class="bar"></div>
 </div>
   <div class="meta">
-    <h3>Kekekabic Lake</h3>
-    <p class="sub">Lake Co. · 1,688 acres · 195 ft deep</p>
-    <p><b>97%</b> still dark on Dec 21</p>
-    <p>Freeze forecast: <b>may have just frozen (has had its usual cold), so the ice is still far too thin to stand on; 5.9&quot; more snow since Dec 21 may be on it</b></p>
-    <p class="small">Snow on the ground nearby: 7.5" (NOAA, Dec 24)</p>
-    <button class="dd" data-id="38022600">Deep dive ›</button>
+    <h3>Island Lake (Reservoir)</h3>
+    <p class="sub">St. Louis Co. · 8,000 acres · 94 ft deep</p>
+    <p><b>68%</b> still dark on Dec 14</p>
+    <p>Freeze forecast: <b>any day now (likely by about Dec 29)</b></p>
+    <p class="small">Snow on the ground nearby: 5.1" (NOAA, Dec 24)</p>
+    <button class="dd" data-id="69037200">Deep dive ›</button>
+  </div>
+</article>
+<article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69037202_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/69037202_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Island Lake Rsvr(E.Basin)</h3>
+    <p class="sub">St. Louis Co. · 1,685 acres · 94 ft deep</p>
+    <p><b>93%</b> still dark on Dec 14</p>
+    <p>Freeze forecast: <b>any day now (likely by about Dec 29)</b></p>
+    <p class="small">Snow on the ground nearby: 5.1" (NOAA, Dec 24)</p>
+    <button class="dd" data-id="69037202">Deep dive ›</button>
+  </div>
+</article>
+<article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69056500_2026-11-26.png" alt="Nov 26">
+  <img class="top" src="follow/69056500_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Esquagama Lake</h3>
+    <p class="sub">St. Louis Co. · 452 acres · 90 ft deep</p>
+    <p><b>94%</b> still dark on Dec 14</p>
+    <p>Freeze forecast: <b>around Dec 25 (range: now to Jan 4)</b></p>
+    <p class="small">Snow on the ground nearby: 6.7" (NOAA, Dec 24)</p>
+    <button class="dd" data-id="69056500">Deep dive ›</button>
+  </div>
+</article>
+<article class="card queue">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69011800_2026-11-26.png" alt="Nov 26">
+  <img class="top" src="follow/69011800_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Burntside Lake</h3>
+    <p class="sub">St. Louis Co. · 7,313 acres · 126 ft deep</p>
+    <p><b>97%</b> still dark on Dec 14</p>
+    <p>Freeze forecast: <b>around Jan 4 (range: now to after Jan 8)</b></p>
+    <p class="small">Snow on the ground nearby: 7.1" (NOAA, Dec 24)</p>
+    <button class="dd" data-id="69011800">Deep dive ›</button>
   </div>
 </article>
 <article class="card queue">
@@ -219,6 +285,11 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <button class="dd" data-id="16009300">Deep dive ›</button>
   </div>
 </article></div>
+
+<details><summary>Probably frozen before the new snow, so likely covered (53 lakes)</summary>
+<p class="small">These had dark areas at their last clear look, but they had enough cold to freeze before the
+Dec 24 snow reading. This is an estimate, not something the satellite has seen. Tap a lake for details.</p>
+<p><button class="dd" data-id="38033000">Alice Lake <small>(Lake)</small></button> <button class="dd" data-id="38022700">Amoeber Lake <small>(Lake)</small></button> <button class="dd" data-id="69086400">Ash Lake <small>(St. Louis)</small></button> <button class="dd" data-id="38064500">Basswood Lake <small>(Lake)</small></button> <button class="dd" data-id="69011500">Bear Island Lake <small>(St. Louis)</small></button> <button class="dd" data-id="38063800">Clearwater Lake <small>(Lake)</small></button> <button class="dd" data-id="69061600">Crane Lake <small>(St. Louis)</small></button> <button class="dd" data-id="38081700">Crooked Lake <small>(Lake)</small></button> <button class="dd" data-id="69032500">Cummings Lake <small>(St. Louis)</small></button> <button class="dd" data-id="69129101">Duluth/Superior Harbor Lake <small>(St. Louis)</small></button> <button class="dd" data-id="09005700">Eagle Lake <small>(Carlton)</small></button> <button class="dd" data-id="69028501">Eagles Nest #1 Lake <small>(St. Louis)</small></button> <button class="dd" data-id="69037801">East Vermilion Lake <small>(St. Louis)</small></button> <button class="dd" data-id="69074400">Elbow Lake <small>(St. Louis)</small></button> <button class="dd" data-id="69066000">Ely Lake <small>(St. Louis)</small></button> <button class="dd" data-id="38020700">Ester Lake <small>(Lake)</small></button> <button class="dd" data-id="69088400">Floodwood Lake <small>(St. Louis)</small></button> <button class="dd" data-id="38037200">Fraser Lake <small>(Lake)</small></button> <button class="dd" data-id="16081100">Gabimichigami Lake <small>(Cook)</small></button> <button class="dd" data-id="09003800">Hanging Horn Lake <small>(Carlton)</small></button> <button class="dd" data-id="38020600">Hanson Lake <small>(Lake)</small></button> <button class="dd" data-id="69046900">Heritage Lake <small>(St. Louis)</small></button> <button class="dd" data-id="38040000">Ima Lake <small>(Lake)</small></button> <button class="dd" data-id="69012100">Iron Lake <small>(St. Louis)</small></button> <button class="dd" data-id="16076800">Jasper Lake <small>(Cook)</small></button> <button class="dd" data-id="69069100">Johnson Lake <small>(St. Louis)</small></button> <button class="dd" data-id="38022600">Kekekabic Lake <small>(Lake)</small></button> <button class="dd" data-id="38040400">Knife Lake <small>(Lake)</small></button> <button class="dd" data-id="38022900">Little Knife Lake <small>(Lake)</small></button> <button class="dd" data-id="69006600">Little Long Lake <small>(St. Louis)</small></button> <button class="dd" data-id="16080900">Little Saganaga Lake <small>(Cook)</small></button> <button class="dd" data-id="69060800">Little Vermilion Lake <small>(St. Louis)</small></button> <button class="dd" data-id="69047000">Loon Lake <small>(St. Louis)</small></button> <button class="dd" data-id="69038300">Lynx Lake <small>(St. Louis)</small></button> <button class="dd" data-id="38064400">Moose Lake <small>(Lake)</small></button> <button class="dd" data-id="69068400">Mukooda Lake <small>(St. Louis)</small></button> <button class="dd" data-id="38061900">Newfound Lake <small>(Lake)</small></button> <button class="dd" data-id="38078400">Newton Lake <small>(Lake)</small></button> <button class="dd" data-id="38021100">Ottertrack Lake <small>(Lake)</small></button> <button class="dd" data-id="69033000">Oyster Lake <small>(St. Louis)</small></button> <button class="dd" data-id="38052600">Parent Lake <small>(Lake)</small></button> <button class="dd" data-id="16075700">Peter Lake <small>(Cook)</small></button> <button class="dd" data-id="69049000">Pike Lake <small>(St. Louis)</small></button> <button class="dd" data-id="69084800">Prairie Lake <small>(St. Louis)</small></button> <button class="dd" data-id="16063300">Saganaga (1-8) (MN) Lake <small>(Cook)</small></button> <button class="dd" data-id="16062900">Seagull Lake <small>(Cook)</small></button> <button class="dd" data-id="38052900">Snowbank Lake <small>(Lake)</small></button> <button class="dd" data-id="09016700">St. Louis River - Unnamed (Fond du Lac Reservoir) <small>(Carlton)</small></button> <button class="dd" data-id="38035100">Thomas Lake <small>(Lake)</small></button> <button class="dd" data-id="69049800">Trout Lake <small>(St. Louis)</small></button> <button class="dd" data-id="69037800">Vermilion Lake <small>(St. Louis)</small></button> <button class="dd" data-id="69037802">West Vermilion Lake <small>(St. Louis)</small></button> <button class="dd" data-id="69069000">Winchester Lake <small>(St. Louis)</small></button></p></details>
 
 <h2>Partly white, partly dark</h2>
 <p class="small">Some bays froze before the snow; other parts were still open. The dark parts may freeze bare.</p>
@@ -255,40 +326,53 @@ temperatures and lake depth). Slide each photo to compare.</p>
     <p class="small">Snow on the ground nearby: 6.7" (NOAA, Dec 24)</p>
     <button class="dd" data-id="16008600">Deep dive ›</button>
   </div>
+</article>
+<article class="card partial">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69035000_2026-11-26.png" alt="Nov 26">
+  <img class="top" src="follow/69035000_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 26</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Ge-Be-On-Equat Lake</h3>
+    <p class="sub">St. Louis Co. · 659 acres · depth unknown</p>
+    <p><b>39%</b> dark · <b>27%</b> white</p>
+    
+    <p class="small">Snow on the ground nearby: 6.7" (NOAA, Dec 24)</p>
+    <button class="dd" data-id="69035000">Deep dive ›</button>
+  </div>
 </article></div>
 
+
 <h2>Freeze queue</h2>
-<p class="small">Lakes the temperature model says are close to freezing or in the queue (12 lakes), closest
-to freezing first. The last column checks the model against the Dec 21 satellite pass: "still dark" fits,
-"not seen" means clouds. Dates are for the first thin ice cover, <b>not</b> for
+<p class="small">Lakes the temperature model says are close to freezing or in the queue (11 lakes), closest
+to freezing first. The last column checks the model against each lake's latest clear satellite look: "still dark" fits,
+"not seen" means clouds every time. Dates are for the first thin ice cover, <b>not</b> for
 ice thick enough to skate. Tap a row for details.</p>
 <p class="small"><b>⚠ Brand-new ice is paper-thin.</b> "May have just frozen" means a first skin of ice, not ice you can stand on: it usually takes a week or more of hard cold to reach 4". Check thickness yourself before every step.</p>
-<table class="fq" id="fq"><thead><tr><th>Lake</th><th>Cold so far, and freeze forecast</th><th>Satellite Dec 21</th></tr></thead>
-<tbody><tr data-id="38022600">
-  <td><b>Kekekabic Lake</b><br><span class="small">Lake Co. · 195 ft</span></td>
-  <td><div class="meter"><span style="width:100%"></span></div>
-      <span class="small">112% of the cold it needs</span><br>may have just frozen (still too thin)</td>
-  <td class="chk ok">still dark</td></tr>
-<tr data-id="69037200">
+<table class="fq" id="fq"><thead><tr><th>Lake</th><th>Cold so far, and freeze forecast</th><th>Latest clear look</th></tr></thead>
+<tbody><tr data-id="69037200">
   <td><b>Island Lake (Reservoir)</b><br><span class="small">St. Louis Co. · 94 ft</span></td>
   <td><div class="meter"><span style="width:97%"></span></div>
       <span class="small">97% of the cold it needs</span><br>any day now (likely by about Dec 29)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
+  <td class="chk ok">still dark<br><span class="small">Dec 14</span></td></tr>
 <tr data-id="69037201">
   <td><b>Island Lake Rsvr(W.Basin)</b><br><span class="small">St. Louis Co. · 94 ft</span></td>
   <td><div class="meter"><span style="width:97%"></span></div>
       <span class="small">97% of the cold it needs</span><br>any day now (likely by about Dec 29)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
+  <td class="chk ok">still dark<br><span class="small">Dec 14</span></td></tr>
 <tr data-id="69037202">
   <td><b>Island Lake Rsvr(E.Basin)</b><br><span class="small">St. Louis Co. · 94 ft</span></td>
   <td><div class="meter"><span style="width:97%"></span></div>
       <span class="small">97% of the cold it needs</span><br>any day now (likely by about Dec 29)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
+  <td class="chk ok">still dark<br><span class="small">Dec 14</span></td></tr>
 <tr data-id="69056500">
   <td><b>Esquagama Lake</b><br><span class="small">St. Louis Co. · 90 ft</span></td>
   <td><div class="meter"><span style="width:92%"></span></div>
       <span class="small">92% of the cold it needs</span><br>around Dec 25 (range: now to Jan 4)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
+  <td class="chk ok">still dark<br><span class="small">Dec 14</span></td></tr>
 <tr data-id="16025200">
   <td><b>Pike Lake</b><br><span class="small">Cook Co. · 45 ft</span></td>
   <td><div class="meter"><span style="width:90%"></span></div>
@@ -298,12 +382,12 @@ ice thick enough to skate. Tap a row for details.</p>
   <td><b>Clearwater Lake</b><br><span class="small">Cook Co. · 130 ft</span></td>
   <td><div class="meter"><span style="width:70%"></span></div>
       <span class="small">70% of the cold it needs</span><br>around Dec 28 (range: now to Jan 8)</td>
-  <td class="chk miss">already white</td></tr>
+  <td class="chk miss">already white<br><span class="small">Dec 21</span></td></tr>
 <tr data-id="69011800">
   <td><b>Burntside Lake</b><br><span class="small">St. Louis Co. · 126 ft</span></td>
   <td><div class="meter"><span style="width:65%"></span></div>
       <span class="small">65% of the cold it needs</span><br>around Jan 4 (range: now to after Jan 8)</td>
-  <td class="chk ">not seen (clouds)</td></tr>
+  <td class="chk ok">still dark<br><span class="small">Dec 14</span></td></tr>
 <tr data-id="16004100">
   <td><b>Pine Lake</b><br><span class="small">Cook Co. · 113 ft</span></td>
   <td><div class="meter"><span style="width:57%"></span></div>
@@ -318,22 +402,89 @@ ice thick enough to skate. Tap a row for details.</p>
   <td><b>West Pike Lake</b><br><span class="small">Cook Co. · 120 ft</span></td>
   <td><div class="meter"><span style="width:56%"></span></div>
       <span class="small">56% of the cold it needs</span><br>around Jan 4 (range: now to after Jan 8)</td>
-  <td class="chk ok">still dark</td></tr>
+  <td class="chk ok">still dark<br><span class="small">Dec 21</span></td></tr>
 <tr data-id="16009300">
   <td><b>Mountain Lake</b><br><span class="small">Cook Co. · 210 ft</span></td>
   <td><div class="meter"><span style="width:47%"></span></div>
       <span class="small">47% of the cold it needs</span><br>probably after Jan 8 (earliest: Dec 26)</td>
-  <td class="chk ok">still dark</td></tr></tbody></table>
+  <td class="chk ok">still dark<br><span class="small">Dec 21</span></td></tr></tbody></table>
 
 
-<details><summary>Recently snowed over (23 lakes) — e.g. the Pequaywan lakes</summary>
-<div class="cards"></div></details>
+<details><summary>Recently snowed over (95 lakes) — e.g. the Pequaywan lakes</summary>
+<div class="cards"><article class="card gone">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69012800_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/69012800_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Briar Lake</h3>
+    <p class="sub">St. Louis Co. · 79 acres · 21 ft deep</p>
+    <p><b>100%</b> white on Dec 14</p>
+    
+    <p class="small">Snow on the ground nearby: 5.1" (NOAA, Dec 24)</p>
+    <button class="dd" data-id="69012800">Deep dive ›</button>
+  </div>
+</article>
+<article class="card gone">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69012900_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/69012900_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Spring Lake</h3>
+    <p class="sub">St. Louis Co. · 98 acres · 25 ft deep</p>
+    <p><b>100%</b> white on Dec 14</p>
+    
+    <p class="small">Snow on the ground nearby: 5.1" (NOAA, Dec 24)</p>
+    <button class="dd" data-id="69012900">Deep dive ›</button>
+  </div>
+</article>
+<article class="card gone">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/69000800_2026-11-16.png" alt="Nov 16">
+  <img class="top" src="follow/69000800_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Nov 16</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>King Lake</h3>
+    <p class="sub">St. Louis Co. · 317 acres · 8 ft deep</p>
+    <p><b>86%</b> white on Dec 14</p>
+    
+    <p class="small">Snow on the ground nearby: 5.5" (NOAA, Dec 24)</p>
+    <button class="dd" data-id="69000800">Deep dive ›</button>
+  </div>
+</article>
+<article class="card gone">
+  <div class="cmp" style="aspect-ratio:auto">
+  <img src="follow/38040600_2026-12-09.png" alt="Dec 9">
+  <img class="top" src="follow/38040600_2026-12-14.png" alt="Dec 14">
+  <span class="tag l">Dec 9</span><span class="tag r">Dec 14</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+  <div class="bar"></div>
+</div>
+  <div class="meta">
+    <h3>Lax Lake</h3>
+    <p class="sub">Lake Co. · 295 acres · 35 ft deep</p>
+    <p><b>90%</b> white on Dec 14</p>
+    
+    <p class="small">Snow on the ground nearby: 6.3" (NOAA, Dec 24)</p>
+    <button class="dd" data-id="38040600">Deep dive ›</button>
+  </div>
+</article></div></details>
 
 <footer>
 Satellite: Sentinel-2 (European Space Agency, via Copernicus Data Space Ecosystem), photos dated on each image. Contains modified Copernicus Sentinel data 2026.
 Snow depth: NOAA NOHRSC snow analysis, 2026-12-24. Freeze estimate: temperatures from NOAA weather stations, forecast from Open-Meteo,
 lake depths from MN DNR LakeFinder. Lake outlines: MN DNR. Map © OpenStreetMap contributors.<br>
-Updated Dec 24, 2026 8:06 AM. A hobby project for local skaters — not an official ice report. Not affiliated with MN DNR, NOAA or ESA.
+Updated Dec 24, 2026 9:44 AM. A hobby project for local skaters — not an official ice report. Not affiliated with MN DNR, NOAA or ESA.
 No guarantee that any information here is correct or current. Ice conditions change fast: use at your own risk.
 </footer>
 </main>
@@ -352,7 +503,7 @@ document.addEventListener('input', function(e) {
 (function() {
   var box = document.getElementById('zc'), imgs = box.querySelectorAll('.pane img'), top = box.querySelector('.pane.top');
   var bar = box.querySelector('.bar'), range = box.querySelector('input'), MAX = 8;
-  var z = 1, x = 0, y = 0, split = 50, sharp = false, pts = new Map(), mode = null, last = null, lastTap = null, moved = 0;
+  var z = 1, x = 0, y = 0, split = 50, sharp = false, want = {}, pts = new Map(), mode = null, last = null, lastTap = null, moved = 0;
   function draw() {
     var W = box.clientWidth, H = box.clientHeight;
     x = Math.min(0, Math.max(W - W * z, x)); y = Math.min(0, Math.max(H - H * z, y));
@@ -362,10 +513,35 @@ document.addEventListener('input', function(e) {
     box.querySelector('[data-z=in]').disabled = z >= MAX;
     box.querySelector('[data-z=out]').disabled = box.querySelector('[data-z=reset]').disabled = z <= 1;
     if (z > 1 && !sharp) {           // fetch the sharper pictures the first time someone zooms
-      sharp = true;
-      imgs.forEach(function(i) { var n = new Image(); n.onload = function() { i.src = n.src; }; n.src = i.dataset.src; });
+      sharp = true; show('l'); show('r');
     }
   }
+  function chosen(side) { return document.querySelector('#picks .on[data-side=' + side + ']'); }
+  function put(side, src, done) {     // load a picture, then show it (unless another was picked meanwhile)
+    var n = new Image(); want[side] = src;
+    n.onload = function() { if (want[side] !== src) return; imgs[side === 'l' ? 0 : 1].src = src; done(); };
+    n.onerror = function() { if (want[side] === src) done(); };
+    n.src = src;
+  }
+  function show(side) {
+    var b = chosen(side), img = imgs[side === 'l' ? 0 : 1];
+    function sharpen() { box.classList.remove('loading'); if (sharp) put(side, b.dataset.zoom, function() {}); }
+    box.querySelector('.tag.' + side).textContent = b.dataset.label;
+    img.alt = 'Satellite picture: ' + b.dataset.label;
+    if (img.getAttribute('src') === b.dataset.src) { want[side] = b.dataset.src; sharpen(); return; }
+    box.classList.add('loading'); put(side, b.dataset.src, sharpen);
+  }
+  function pick(side, key) {
+    document.querySelectorAll('#picks [data-side=' + side + ']').forEach(function(b) {
+      var on = b.dataset.key === key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    show(side);
+  }
+  document.getElementById('picks').addEventListener('click', function(e) {
+    var b = e.target.closest('button'); if (!b || b.classList.contains('on')) return;
+    var other = b.dataset.side === 'l' ? 'r' : 'l', mine = chosen(b.dataset.side).dataset.key;
+    if (chosen(other).dataset.key === b.dataset.key) pick(other, mine);      // same picture on both sides: swap
+    pick(b.dataset.side, b.dataset.key);
+  });
   function at(e) { var r = box.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
   function zoomTo(nz, p) {            // keep the point under the finger in place
     nz = Math.min(MAX, Math.max(1, nz)); x = p.x - (p.x - x) * nz / z; y = p.y - (p.y - y) * nz / z; z = nz; draw();
@@ -451,7 +627,9 @@ function openLake(id) {
     ' winters, so it often freezes bare.');
   h += hist.length ? hist.map(function(t) { return '<p>' + t + '</p>'; }).join('') :
     '<p>No DNR freeze records for this lake — its timing is estimated from its depth.</p>';
-  h += '<h4>Satellite (Sentinel-2)</h4><p>Before the snow: ' + sat(i.b) + '</p><p>After the snow: ' + sat(i.a) + '</p>';
+  h += '<h4>Satellite (Sentinel-2)</h4><p>Before the snow: ' + sat(i.b) + '</p><p>Latest look since the snow: ' + sat(i.a) + '</p>' +
+    (i.older || []).map(function(x) { return '<p>Earlier look: ' + sat(x) + '</p>'; }).join('') +
+    (i.cov ? '<p><b>Snow has fallen since that look</b>, and this lake had probably frozen by then, so its ice is likely covered.</p>' : '');
   if (i.pb && i.pa) h += '<div class="cmp"><img src="' + i.pb + '" alt="before"><img class="top" src="' + i.pa +
     '" alt="after"><span class="tag l">' + d(i.b.date) + '</span><span class="tag r">' + d(i.a.date) +
     '</span><input type="range" min="0" max="100" value="50" aria-label="Slide to compare"><div class="bar"></div></div>';
@@ -487,7 +665,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:14, class
   attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 var when = 'a';
 function style(f) {
-  var c = f.properties[when];
+  var c = when === 'a' || when === 'before' ? f.properties[when === 'a' ? 'a' : 'b'] : (f.properties.p[when] || 'none');
   return {color: c === 'none' ? '#7d8a96' : '#0b1620', weight: c === 'none' ? 1 : 0.6,
           dashArray: c === 'none' ? '3' : null, fillColor: COL[c], fillOpacity: c === 'none' ? 0 : 0.95};
 }
@@ -496,12 +674,10 @@ var layer = L.geoJSON(lakes, {style: style, onEachFeature: function(f, l) {
   l.on('click', function() { openLake(f.properties.id); });
 }}).addTo(map);
 map.fitBounds(layer.getBounds());
-function setWhen(w) {
-  when = w; layer.setStyle(style);
-  document.getElementById('bBefore').classList.toggle('on', w === 'b');
-  document.getElementById('bAfter').classList.toggle('on', w === 'a');
-}
-document.getElementById('bBefore').onclick = function() { setWhen('b'); };
-document.getElementById('bAfter').onclick = function() { setWhen('a'); };
+document.getElementById('mapWhen').addEventListener('click', function(e) {
+  var b = e.target.closest('button'); if (!b) return;
+  when = b.dataset.when; layer.setStyle(style);
+  this.querySelectorAll('button').forEach(function(x) { x.classList.toggle('on', x === b); });
+});
 </script>
 </body></html>
